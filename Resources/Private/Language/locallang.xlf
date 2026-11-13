@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:signalhost_server_side_tagging/Resources/Private/Language/locallang.xlf" product-name="signalhost_server_side_tagging">
+		<header/>
+		<body>
+			<trans-unit id="module.title" resname="module.title">
+				<source>SignalHost Server-Side Tagging</source>
+			</trans-unit>
+			<trans-unit id="intro.text" resname="intro.text">
+				<source>Send your sites' page views and conversions to your own tagging server first, and from there to Google Analytics 4, Google Ads, Meta and TikTok. Every request leaves your site in a form ad blockers do not recognise, and there is no code to paste.</source>
+			</trans-unit>
+			<trans-unit id="intro.title" resname="intro.title">
+				<source>Connect this site</source>
+			</trans-unit>
+			<trans-unit id="intro.step1" resname="intro.step1">
+				<source>Press Connect with SignalHost and sign in (or create a free account).</source>
+			</trans-unit>
+			<trans-unit id="intro.step2" resname="intro.step2">
+				<source>Pick a container for this site, or create one in a few minutes.</source>
+			</trans-unit>
+			<trans-unit id="intro.step3" resname="intro.step3">
+				<source>You come back here, and the code is on every page of the site.</source>
+			</trans-unit>
+			<trans-unit id="action.connect" resname="action.connect">
+				<source>Connect with SignalHost</source>
+			</trans-unit>
+			<trans-unit id="action.signup" resname="action.signup">
+				<source>Create a free account</source>
+			</trans-unit>
+			<trans-unit id="action.open" resname="action.open">
+				<source>Open statistics &amp; settings</source>
+			</trans-unit>
+			<trans-unit id="action.refresh" resname="action.refresh">
+				<source>Check again</source>
+			</trans-unit>
+			<trans-unit id="action.disconnect" resname="action.disconnect">
+				<source>Disconnect</source>
+			</trans-unit>
+			<trans-unit id="action.cancel" resname="action.cancel">
+				<source>Cancel</source>
+			</trans-unit>
+			<trans-unit id="action.openThere" resname="action.openThere">
+				<source>Open this page on %s</source>
+			</trans-unit>
+			<trans-unit id="hint.opens" resname="hint.opens">
+				<source>Opens %s. Nothing is sent before you press Connect.</source>
+			</trans-unit>
+			<trans-unit id="site.none" resname="site.none">
+				<source>This installation has no site yet. Create one in the site configuration, then come back here.</source>
+			</trans-unit>
+			<trans-unit id="site.noUrl" resname="site.noUrl">
+				<source>This site has no address yet. Give it a base with a domain (https://www.example.com/) in its site configuration.</source>
+			</trans-unit>
+			<trans-unit id="site.otherHost" resname="site.otherHost">
+				<source>SignalHost sends you back to the site's own address after connecting. To connect this site, open this page on %s (you may have to log in there once).</source>
+			</trans-unit>
+			<trans-unit id="status.live" resname="status.live">
+				<source>Tracking is live</source>
+			</trans-unit>
+			<trans-unit id="status.pending" resname="status.pending">
+				<source>Tracking starts as soon as your container is ready</source>
+			</trans-unit>
+			<trans-unit id="fact.container" resname="fact.container">
+				<source>Container</source>
+			</trans-unit>
+			<trans-unit id="fact.address" resname="fact.address">
+				<source>Tagging address</source>
+			</trans-unit>
+			<trans-unit id="fact.account" resname="fact.account">
+				<source>SignalHost account</source>
+			</trans-unit>
+			<trans-unit id="fact.home" resname="fact.home">
+				<source>On your home page</source>
+			</trans-unit>
+			<trans-unit id="fact.hits" resname="fact.hits">
+				<source>Requests from this site, last 7 days</source>
+			</trans-unit>
+			<trans-unit id="fact.lastUpdate" resname="fact.lastUpdate">
+				<source>Last update</source>
+			</trans-unit>
+			<trans-unit id="check.found" resname="check.found">
+				<source>Code found</source>
+			</trans-unit>
+			<trans-unit id="check.missing" resname="check.missing">
+				<source>Code not found</source>
+			</trans-unit>
+			<trans-unit id="check.stale" resname="check.stale">
+				<source>An older copy is on the page</source>
+			</trans-unit>
+			<trans-unit id="check.duplicate" resname="check.duplicate">
+				<source>The code is on the page twice</source>
+			</trans-unit>
+			<trans-unit id="check.blocked" resname="check.blocked">
+				<source>Could not check (your server refused a request to itself)</source>
+			</trans-unit>
+			<trans-unit id="check.unknown" resname="check.unknown">
+				<source>Not checked yet</source>
+			</trans-unit>
+			<trans-unit id="notice.moved" resname="notice.moved">
+				<source>This site's address has changed since it was connected. If this is a copy (staging), nothing is sent from it. If the live site moved, disconnect and connect again.</source>
+			</trans-unit>
+			<trans-unit id="notice.provisioning" resname="notice.provisioning">
+				<source>Your container is still being set up. The code is added as soon as it is ready.</source>
+			</trans-unit>
+			<trans-unit id="notice.adopted" resname="notice.adopted">
+				<source>Your site already loads the Tag Manager container %s with Google's own snippet. Remove that snippet: SignalHost now loads the container, and both together count every visit twice.</source>
+			</trans-unit>
+			<trans-unit id="notice.stale" resname="notice.stale">
+				<source>Your home page still carries an older SignalHost code, probably pasted by hand into a template, TypoScript or another extension. Remove it: this extension adds the current one.</source>
+			</trans-unit>
+			<trans-unit id="notice.duplicate" resname="notice.duplicate">
+				<source>Your home page carries SignalHost's code twice, which counts every visit twice. Remove the copy that was pasted by hand into a template, TypoScript or another extension.</source>
+			</trans-unit>
+			<trans-unit id="notice.error" resname="notice.error">
+				<source>The last update did not go through (%s). It is retried automatically.</source>
+			</trans-unit>
+			<trans-unit id="consent" resname="consent">
+				<source>SignalHost follows your cookie banner through Google Consent Mode. The code is added at the end of every page's head, after a cookie banner that sits there; a banner loaded later must set Consent Mode's defaults before it.</source>
+			</trans-unit>
+			<trans-unit id="disconnect.title" resname="disconnect.title">
+				<source>Disconnect %s?</source>
+			</trans-unit>
+			<trans-unit id="disconnect.body" resname="disconnect.body">
+				<source>SignalHost's code is removed from every page of this site at once. Your container and its data stay in your SignalHost account.</source>
+			</trans-unit>
+			<trans-unit id="flash.checked" resname="flash.checked">
+				<source>Checked and updated.</source>
+			</trans-unit>
+			<trans-unit id="flash.syncFailed" resname="flash.syncFailed">
+				<source>The last update did not go through (%s). It is retried automatically.</source>
+			</trans-unit>
+			<trans-unit id="flash.disconnected" resname="flash.disconnected">
+				<source>Disconnected. SignalHost's code is no longer added to this site.</source>
+			</trans-unit>
+			<trans-unit id="flash.expired" resname="flash.expired">
+				<source>This connection request has expired. Press Connect with SignalHost again.</source>
+			</trans-unit>
+			<trans-unit id="flash.cancelled" resname="flash.cancelled">
+				<source>Nothing was connected.</source>
+			</trans-unit>
+			<trans-unit id="flash.connectFailed" resname="flash.connectFailed">
+				<source>The connection did not complete (%s). Press Connect with SignalHost again.</source>
+			</trans-unit>
+			<trans-unit id="flash.connected" resname="flash.connected">
+				<source>Connected. SignalHost's code is now added to every page of this site.</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

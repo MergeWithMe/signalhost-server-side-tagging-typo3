@@ -1,0 +1,53 @@
+{
+    "name": "signalhost/server-side-tagging",
+    "type": "typo3-cms-extension",
+    "description": "SignalHost Server-Side Tagging for Google Tag Manager - Server-side Google Tag Manager (sGTM) hosting for TYPO3: connect a site once, and the tracking loader is on every page, past ad blockers, kept up to date.",
+    "keywords": [
+        "TYPO3",
+        "TYPO3 CMS",
+        "extension",
+        "server-side tagging",
+        "server-side tracking",
+        "Google Tag Manager",
+        "sGTM",
+        "Google Analytics 4",
+        "GA4",
+        "Meta Conversions API",
+        "TikTok Events API",
+        "consent mode",
+        "ad blocker"
+    ],
+    "homepage": "https://signalhost.io/typo3/signalhost-server-side-tagging.html",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Algorithmo Server-Side Tag Manager Team",
+            "email": "hello@signalhost.io",
+            "homepage": "https://signalhost.io",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "email": "hello@signalhost.io",
+        "issues": "https://github.com/MergeWithMe/signalhost-server-side-tagging-typo3/issues",
+        "source": "https://github.com/MergeWithMe/signalhost-server-side-tagging-typo3",
+        "docs": "https://signalhost.io/typo3/signalhost-server-side-tagging.html"
+    },
+    "require": {
+        "php": "^8.2",
+        "ext-sodium": "*",
+        "typo3/cms-backend": "^13.4 || ^14.3",
+        "typo3/cms-core": "^13.4 || ^14.3",
+        "typo3/cms-frontend": "^13.4 || ^14.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "Signalhost\\ServerSideTagging\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "signalhost_server_side_tagging"
+        }
+    }
+}

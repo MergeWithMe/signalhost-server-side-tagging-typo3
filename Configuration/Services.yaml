@@ -1,0 +1,14 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Signalhost\ServerSideTagging\:
+    resource: '../Classes/*'
+
+  Signalhost\ServerSideTagging\Middleware\LoaderMiddleware:
+    public: true
+
+  Signalhost\ServerSideTagging\Controller\ReturnController:
+    public: true
