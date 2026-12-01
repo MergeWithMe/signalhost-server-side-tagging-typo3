@@ -27,8 +27,8 @@ use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 /**
  * The extension's backend module (Site Management › SignalHost).
  *
- * One card per TYPO3 site; each site has its own connection. Routes:
- *   _default    the cards, and the end of a connection: `code` and `state`
+ * One panel, one row per TYPO3 site; each site has its own connection. Routes:
+ *   _default    the rows, and the end of a connection: `code` and `state`
  *               arrive here from ReturnController.
  *   refresh     "Check again": the home-page check plus a heartbeat.
  *   disconnect  revokes the site token (POST, confirmed in a modal).
@@ -64,7 +64,7 @@ final class DashboardController
     private const PKCE_TTL = 12 * 3600;
 
     /**
-     * Pending connections kept per admin session (one per card drawn).
+     * Pending connections kept per admin session (one per row drawn).
      */
     private const PKCE_KEEP = 12;
 
@@ -98,13 +98,25 @@ final class DashboardController
             }
             $sites[] = $this->card($site, $request);
         }
+        // One mint button per screen: the first site that can be connected from here.
+        foreach ($sites as $index => $card) {
+            if ($card['connectUrl'] !== null) {
+                $sites[$index]['mint'] = true;
+                break;
+            }
+        }
 
         $this->pageRenderer->loadJavaScriptModule('@typo3/backend/modal.js');
+        $this->pageRenderer->addCssFile('EXT:signalhost_server_side_tagging/Resources/Public/Css/signalhost.css');
         $view = $this->moduleTemplateFactory->create($request);
         $view->setTitle($this->ll('module.title'));
         $view->assignMultiple([
             'sites' => $sites,
             'apiHost' => (string)parse_url($this->api->base(), PHP_URL_HOST),
+            'siteCount' => count($sites),
+            'liveCount' => count(array_filter($sites, static fn(array $card): bool => $card['status'] === 'live')),
+            'connectedCount' => count(array_filter($sites, static fn(array $card): bool => $card['connected'])),
+            'siteConfigUrl' => $this->siteConfigUrl(),
         ]);
         return $view->renderResponse('Dashboard/Index');
     }
@@ -197,7 +209,7 @@ final class DashboardController
     }
 
     /**
-     * Everything one site's card shows.
+     * Everything one site's row shows.
      *
      * @return array<string, mixed>
      */
@@ -214,6 +226,8 @@ final class DashboardController
         $params = ['site' => $id];
         $connected = $this->store->connected($id);
         $connect = $here && !$connected && $siteUrl !== null ? $this->connectUrl($site, $siteUrl) : null;
+        $moved = !$this->store->isConnectedSite($id, $siteUrl, $entry);
+        $check = in_array($state, ['found', 'missing', 'stale', 'duplicate', 'blocked'], true) ? $state : 'unknown';
 
         return [
             'id' => $id,
@@ -223,9 +237,12 @@ final class DashboardController
             'connected' => $connected,
             'here' => $here,
             'openThere' => $siteUrl !== null && !$here ? $this->openThere($siteUrl) : null,
-            'moved' => !$this->store->isConnectedSite($id, $siteUrl, $entry),
+            'moved' => $moved,
             'payload' => $payload,
-            'check' => in_array($state, ['found', 'missing', 'stale', 'duplicate', 'blocked'], true) ? $state : 'unknown',
+            'check' => $check,
+            'status' => self::status($connected, $siteUrl, $payload, $moved, $check),
+            'mint' => false,
+            'siteConfigUrl' => $siteUrl === null ? $this->siteConfigUrl($id) : null,
             'lastSync' => $lastSync > 0 ? date('Y-m-d H:i', $lastSync) : '',
             'lastError' => is_string($entry['last_error'] ?? null) ? $entry['last_error'] : '',
             'connectUrl' => $connect,
@@ -233,6 +250,43 @@ final class DashboardController
             'refreshUrl' => (string)$this->uriBuilder->buildUriFromRoute(self::MODULE . '.refresh', $params),
             'disconnectUrl' => (string)$this->uriBuilder->buildUriFromRoute(self::MODULE . '.disconnect', $params),
         ];
+    }
+
+    /**
+     * The one word a site's row shows (its status pill), from what the row
+     * already knows: live, setup, attention, paused (a copy under another
+     * address), off (not connected) or noUrl.
+     *
+     * @param array<string, mixed>|null $payload
+     */
+    private static function status(bool $connected, ?string $siteUrl, ?array $payload, bool $moved, string $check): string
+    {
+        if (!$connected) {
+            return $siteUrl === null ? 'noUrl' : 'off';
+        }
+        if ($moved) {
+            return 'paused';
+        }
+        if ($payload === null || empty($payload['ready'])) {
+            return 'setup';
+        }
+        $adopted = !empty($payload['adopted']) && !empty($payload['gtm_public_id']);
+        return $adopted || in_array($check, ['missing', 'stale', 'duplicate'], true) ? 'attention' : 'live';
+    }
+
+    /**
+     * The site configuration module (one site's form when $site is given), or
+     * null where this TYPO3 has no such route.
+     */
+    private function siteConfigUrl(?string $site = null): ?string
+    {
+        try {
+            return (string)($site !== null
+                ? $this->uriBuilder->buildUriFromRoute('site_configuration.edit', ['site' => $site])
+                : $this->uriBuilder->buildUriFromRoute('site_configuration'));
+        } catch (\Throwable $e) {
+            return null;
+        }
     }
 
     /**

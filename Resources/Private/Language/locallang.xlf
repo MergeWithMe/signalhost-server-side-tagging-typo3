@@ -144,6 +144,54 @@
 			<trans-unit id="flash.connected" resname="flash.connected">
 				<source>Connected. SignalHost's code is now added to every page of this site.</source>
 			</trans-unit>
+			<trans-unit id="header.count.one" resname="header.count.one">
+				<source>1 site in this installation</source>
+			</trans-unit>
+			<trans-unit id="header.count.other" resname="header.count.other">
+				<source>%s sites in this installation</source>
+			</trans-unit>
+			<trans-unit id="header.live" resname="header.live">
+				<source>%s live</source>
+			</trans-unit>
+			<trans-unit id="pill.live" resname="pill.live">
+				<source>Live</source>
+			</trans-unit>
+			<trans-unit id="pill.setup" resname="pill.setup">
+				<source>Setting up</source>
+			</trans-unit>
+			<trans-unit id="pill.attention" resname="pill.attention">
+				<source>Needs attention</source>
+			</trans-unit>
+			<trans-unit id="pill.paused" resname="pill.paused">
+				<source>Paused on this copy</source>
+			</trans-unit>
+			<trans-unit id="pill.off" resname="pill.off">
+				<source>Not connected</source>
+			</trans-unit>
+			<trans-unit id="pill.noUrl" resname="pill.noUrl">
+				<source>Needs an address</source>
+			</trans-unit>
+			<trans-unit id="site.noAddress" resname="site.noAddress">
+				<source>No address yet</source>
+			</trans-unit>
+			<trans-unit id="summary.hits" resname="summary.hits">
+				<source>requests · last 7 days</source>
+			</trans-unit>
+			<trans-unit id="summary.paused" resname="summary.paused">
+				<source>Nothing is sent from this address.</source>
+			</trans-unit>
+			<trans-unit id="summary.otherHost" resname="summary.otherHost">
+				<source>Connect it from its own address. You may have to log in there once.</source>
+			</trans-unit>
+			<trans-unit id="summary.noUrl" resname="summary.noUrl">
+				<source>Give this site a base URL, then connect it.</source>
+			</trans-unit>
+			<trans-unit id="action.siteConfig" resname="action.siteConfig">
+				<source>Open Site Configuration</source>
+			</trans-unit>
+			<trans-unit id="format.thousands" resname="format.thousands">
+				<source>,</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

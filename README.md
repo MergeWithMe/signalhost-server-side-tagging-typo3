@@ -13,10 +13,10 @@ This extension connects a TYPO3 site to SignalHost with one click and keeps the 
 
 1. Install the extension: `composer require signalhost/server-side-tagging` (Composer mode), or from the Extension Manager (classic mode).
 2. In the TYPO3 backend, open **Sites › SignalHost** (TYPO3 13: **Site Management › SignalHost**). Administrators only.
-3. Press **Connect with SignalHost** on the card of the site you want to track, sign in at [signalhost.io](https://signalhost.io) (or create a free account) and pick a container, or create one in a few minutes. It is built in your own Google account, so it stays yours.
-4. You come back to TYPO3, and the loader is on every page of that site. The card shows whether your home page carries it.
+3. Press **Connect with SignalHost** in the row of the site you want to track, sign in at [signalhost.io](https://signalhost.io) (or create a free account) and pick a container, or create one in a few minutes. It is built in your own Google account, so it stays yours.
+4. You come back to TYPO3, and the loader is on every page of that site. The site's row shows whether your home page carries it.
 
-Each site of a multi-site installation is connected on its own. SignalHost sends you back to the site's own address after connecting, so a site is connected from the backend opened under that site's domain; the card links there when you are somewhere else.
+Each site of a multi-site installation is connected on its own. SignalHost sends you back to the site's own address after connecting, so a site is connected from the backend opened under that site's domain; its row links there when you are somewhere else.
 
 ## Features
 
@@ -50,4 +50,4 @@ $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['signalhost_server_side_tagging']['api
 
 ## Licence
 
-GPL-2.0-or-later. Made by the Algorithmo Server-Side Tag Manager Team, Algorithmo GmbH — [signalhost.io](https://signalhost.io), hello@signalhost.io.
+GPL-2.0-or-later. The bundled fonts in `Resources/Public/Fonts/` (Red Hat Display, Red Hat Text) are under the SIL Open Font License 1.1; their licences are beside them. Made by the Algorithmo Server-Side Tag Manager Team, Algorithmo GmbH — [signalhost.io](https://signalhost.io), hello@signalhost.io.

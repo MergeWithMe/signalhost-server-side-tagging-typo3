@@ -191,6 +191,70 @@
 				<source>Connected. SignalHost's code is now added to every page of this site.</source>
 				<target state="translated">Verbunden. Der SignalHost-Code wird jetzt jeder Seite dieser Website hinzugefügt.</target>
 			</trans-unit>
+			<trans-unit id="header.count.one" resname="header.count.one">
+				<source>1 site in this installation</source>
+				<target state="translated">1 Website in dieser Installation</target>
+			</trans-unit>
+			<trans-unit id="header.count.other" resname="header.count.other">
+				<source>%s sites in this installation</source>
+				<target state="translated">%s Websites in dieser Installation</target>
+			</trans-unit>
+			<trans-unit id="header.live" resname="header.live">
+				<source>%s live</source>
+				<target state="translated">%s aktiv</target>
+			</trans-unit>
+			<trans-unit id="pill.live" resname="pill.live">
+				<source>Live</source>
+				<target state="translated">Aktiv</target>
+			</trans-unit>
+			<trans-unit id="pill.setup" resname="pill.setup">
+				<source>Setting up</source>
+				<target state="translated">Wird eingerichtet</target>
+			</trans-unit>
+			<trans-unit id="pill.attention" resname="pill.attention">
+				<source>Needs attention</source>
+				<target state="translated">Handlungsbedarf</target>
+			</trans-unit>
+			<trans-unit id="pill.paused" resname="pill.paused">
+				<source>Paused on this copy</source>
+				<target state="translated">Auf dieser Kopie pausiert</target>
+			</trans-unit>
+			<trans-unit id="pill.off" resname="pill.off">
+				<source>Not connected</source>
+				<target state="translated">Nicht verbunden</target>
+			</trans-unit>
+			<trans-unit id="pill.noUrl" resname="pill.noUrl">
+				<source>Needs an address</source>
+				<target state="translated">Adresse fehlt</target>
+			</trans-unit>
+			<trans-unit id="site.noAddress" resname="site.noAddress">
+				<source>No address yet</source>
+				<target state="translated">Noch keine Adresse</target>
+			</trans-unit>
+			<trans-unit id="summary.hits" resname="summary.hits">
+				<source>requests · last 7 days</source>
+				<target state="translated">Anfragen · letzte 7 Tage</target>
+			</trans-unit>
+			<trans-unit id="summary.paused" resname="summary.paused">
+				<source>Nothing is sent from this address.</source>
+				<target state="translated">Von dieser Adresse wird nichts gesendet.</target>
+			</trans-unit>
+			<trans-unit id="summary.otherHost" resname="summary.otherHost">
+				<source>Connect it from its own address. You may have to log in there once.</source>
+				<target state="translated">Verbinde sie von ihrer eigenen Adresse aus. Eventuell musst du dich dort einmal anmelden.</target>
+			</trans-unit>
+			<trans-unit id="summary.noUrl" resname="summary.noUrl">
+				<source>Give this site a base URL, then connect it.</source>
+				<target state="translated">Gib dieser Website eine Base-URL und verbinde sie dann.</target>
+			</trans-unit>
+			<trans-unit id="action.siteConfig" resname="action.siteConfig">
+				<source>Open Site Configuration</source>
+				<target state="translated">Site-Konfiguration öffnen</target>
+			</trans-unit>
+			<trans-unit id="format.thousands" resname="format.thousands">
+				<source>,</source>
+				<target state="translated">.</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>
