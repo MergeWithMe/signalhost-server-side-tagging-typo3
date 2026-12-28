@@ -6,13 +6,13 @@
  */
 $EM_CONF[$_EXTKEY] = [
     'title' => 'SignalHost Server-Side Tagging for Google Tag Manager',
-    'description' => 'Server-side Google Tag Manager (sGTM) hosting for TYPO3: connect a site once, and the tracking loader is on every page, past ad blockers, kept up to date.',
+    'description' => 'Managed server-side Google Tag Manager (sGTM) hosting in Germany for TYPO3. Connect your Google account without editing templates.',
     'category' => 'services',
     'author' => 'Algorithmo Server-Side Tag Manager Team',
     'author_email' => 'hello@signalhost.io',
     'author_company' => 'Algorithmo GmbH',
     'state' => 'stable',
-    'version' => '1.1.0',
+    'version' => '1.2.0',
     'constraints' => [
         'depends' => [
             'typo3' => '13.4.0-14.4.99',

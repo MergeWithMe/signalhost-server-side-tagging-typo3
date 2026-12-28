@@ -1,512 +1,866 @@
 /*
  * SignalHost backend module (Site Management › SignalHost).
  *
- * The plugin kit's "Quiet instrument" parts, scoped to .sh so nothing leaks
- * into TYPO3's own chrome. Registered by DashboardController on this module
- * only. Fonts are bundled (SIL OFL, licences in ../Fonts/) and never loaded
- * from a third party.
+ * The house style every SignalHost screen shares (the WordPress plugin is the
+ * reference): the strong mint field on top with the white mascot looking over
+ * its lower edge, the name with its status word and the one dark button; below
+ * it lines and space on white instead of boxes. Geist type, bundled in
+ * ../Fonts (SIL OFL, licence beside the files) and never loaded from elsewhere.
+ *
+ * Everything is scoped under .sh, so nothing leaks into TYPO3's own chrome.
+ * Registered by DashboardController on this module only.
  */
 
-/* Red Hat Text 400/600/700, Red Hat Display 700: latin + latin-ext, split like Fontsource. */
+/* Geist, one variable file per subset (weights 100 to 900), picked by unicode-range. */
 @font-face {
-  font-family: 'Red Hat Text';
+  font-family: 'SignalHost Geist';
   font-style: normal;
+  font-weight: 100 900;
   font-display: swap;
-  font-weight: 400;
-  src: url('../Fonts/red-hat-text-latin-ext-400-normal.woff2') format('woff2');
+  src: url('../Fonts/geist-latin-ext-wght-normal.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Red Hat Text';
+  font-family: 'SignalHost Geist';
   font-style: normal;
+  font-weight: 100 900;
   font-display: swap;
-  font-weight: 400;
-  src: url('../Fonts/red-hat-text-latin-400-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('../Fonts/geist-cyrillic-wght-normal.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 @font-face {
-  font-family: 'Red Hat Text';
+  font-family: 'SignalHost Geist';
   font-style: normal;
+  font-weight: 100 900;
   font-display: swap;
-  font-weight: 600;
-  src: url('../Fonts/red-hat-text-latin-ext-600-normal.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Red Hat Text';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 600;
-  src: url('../Fonts/red-hat-text-latin-600-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Red Hat Text';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url('../Fonts/red-hat-text-latin-ext-700-normal.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Red Hat Text';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url('../Fonts/red-hat-text-latin-700-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Red Hat Display';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url('../Fonts/red-hat-display-latin-ext-700-normal.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Red Hat Display';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url('../Fonts/red-hat-display-latin-700-normal.woff2') format('woff2');
+  src: url('../Fonts/geist-latin-wght-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /*
  * Tokens. TYPO3 13.4 and 14.3 set `color-scheme` on the backend's root from
- * the user's colour scheme (light, dark, or auto = the system's), and draw
+ * the user's colour scheme (light, dark, or auto = the system's) and draw
  * their own chrome with light-dark(); these tokens follow the same switch.
+ * Dark values are signalhost.io's own dark theme.
  */
 .sh {
-  --sh-ink: light-dark(#202932, #ECEFF1);
-  --sh-muted: light-dark(#5D6670, #9AA3AB);
-  --sh-line: light-dark(#E3E6E9, #262A2D);
-  --sh-card: light-dark(#FFFFFF, #151719);
-  --sh-inset: light-dark(#F4F6F7, #1C1F21);
-  --sh-brand: light-dark(#0A7745, #72EAA2);
-  --sh-signal: light-dark(#14A35E, #64F5A2);
-  --sh-live-bg: light-dark(#D8FBE3, #0F4025);
-  --sh-live-fg: light-dark(#003E20, #BBF5CE);
-  --sh-warn: light-dark(#8F5200, #F2B45A);
-  --sh-warn-bg: light-dark(rgba(143, 82, 0, .10), rgba(242, 180, 90, .12));
-  --sh-warn-line: light-dark(rgba(143, 82, 0, .25), rgba(242, 180, 90, .28));
-  --sh-danger: light-dark(#B4144E, #FFADBB);
-  --sh-danger-bg: light-dark(rgba(180, 20, 78, .08), rgba(255, 173, 187, .10));
-  --sh-danger-line: light-dark(rgba(180, 20, 78, .25), rgba(255, 173, 187, .28));
-  --sh-n-bg: light-dark(rgba(32, 41, 50, .06), rgba(236, 239, 241, .08));
-  --sh-hair: light-dark(rgba(32, 41, 50, .16), rgba(236, 239, 241, .18));
-  --sh-hover: light-dark(rgba(32, 41, 50, .05), rgba(236, 239, 241, .06));
-  --sh-shadow: 0 1px 2px light-dark(rgba(16, 24, 32, .05), rgba(0, 0, 0, .3));
+  --sh-ink: light-dark(#202932, rgb(236 239 241));
+  --sh-ink-hover: light-dark(#364552, rgb(206 211 215));
+  --sh-muted: light-dark(#5d6670, rgb(172 178 183));
+  --sh-line: light-dark(#dde0e3, rgb(45 49 52));
+  --sh-todo: light-dark(#c4c9ce, rgb(98 104 110));
+  --sh-surface: light-dark(#fff, rgb(24 26 28));
+  --sh-field: light-dark(#64f5a2, rgb(18 58 40));
+  --sh-next: light-dark(rgba(255, 255, 255, .62), rgba(255, 255, 255, .07));
+  --sh-signal: light-dark(#0d8168, rgb(111 231 197));
+  --sh-warn: light-dark(#8f5200, rgb(255 198 104));
+  --sh-danger: light-dark(#b4144e, rgb(255 173 187));
+  --sh-warn-note: light-dark(#fbf3e8, rgba(255, 198, 104, .1));
+  --sh-danger-note: light-dark(#fbedf2, rgba(255, 173, 187, .1));
+  --sh-info-note: light-dark(#eef6fb, rgba(160, 205, 240, .1));
+  --sh-on-mark: light-dark(#fff, rgb(24 26 28));
+  --sh-font: 'SignalHost Geist', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   --sh-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-  --sh-text: 'Red Hat Text', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --sh-display: 'Red Hat Display', 'Red Hat Text', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  width: 100%;
+  --sh-edge: 40px;
+  --sh-content: 1200px;
+  background: var(--sh-surface);
   color: var(--sh-ink);
-  font-family: var(--sh-text);
-  font-size: 14px;
+  font-family: var(--sh-font);
+  font-size: 16px;
+  font-weight: 400;
   line-height: 1.5;
   text-align: start;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* The field runs from the module menu to the window's edge: the module body's padding goes on this one screen. */
+.module-body > .sh {
+  margin: 0 calc(-1 * var(--module-body-padding-x, 1.5rem)) calc(-1 * var(--module-body-padding-y, 1.5rem));
+  min-height: calc(100% + var(--module-body-padding-y, 1.5rem));
+}
+.module-body > .sh:first-child {
+  margin-top: calc(-1 * var(--module-body-padding-y, 1.5rem));
+  min-height: calc(100% + 2 * var(--module-body-padding-y, 1.5rem));
+}
+
 .sh *,
 .sh *::before,
 .sh *::after {
   box-sizing: border-box;
 }
-
-.sh-mono {
-  font-family: var(--sh-mono);
-  font-size: .92em;
+.sh h1,
+.sh h2,
+.sh h3,
+.sh p,
+.sh dl,
+.sh dd,
+.sh ol,
+.sh ul,
+.sh li {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
 }
-.sh-muted {
+.sh ol,
+.sh ul {
+  list-style: none;
+}
+.sh a {
+  color: var(--sh-ink);
+}
+.sh a:focus-visible,
+.sh button:focus-visible,
+.sh summary:focus-visible {
+  outline: 2px solid var(--sh-ink);
+  outline-offset: 2px;
+}
+
+.sh .sh-muted {
   color: var(--sh-muted);
 }
-
-/* The panel: one hairline card. */
-.sh-card {
-  background: var(--sh-card);
-  border: 1px solid var(--sh-line);
-  border-radius: 12px;
-  box-shadow: var(--sh-shadow);
-  overflow: hidden;
+.sh .sh-mono {
+  font-family: var(--sh-mono);
+  font-size: .92em;
+  overflow-wrap: anywhere;
 }
-.sh-ph {
-  display: flex;
+.sh .sh-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+
+.sh .sh-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 16px 20px;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  font: 600 16px/1.2 var(--sh-font);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.sh .sh-btn svg {
+  flex: none;
+}
+.sh .sh-btn-lg {
+  min-height: 52px;
+  padding: 0 24px;
+}
+.sh .sh-btn-sm {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+/* The one dark button: the screen's next step. */
+.sh .sh-btn-p,
+.sh .sh-btn-p:visited,
+.sh .sh-btn-p:focus {
+  background: var(--sh-ink);
+  color: var(--sh-surface);
+  font-weight: 700;
+}
+.sh .sh-btn-p:hover {
+  background: var(--sh-ink-hover);
+  color: var(--sh-surface);
+}
+.sh .sh-btn-s,
+.sh .sh-btn-s:visited,
+.sh .sh-btn-s:focus {
+  border: 1px solid var(--sh-line);
+  background: var(--sh-surface);
+  color: var(--sh-ink);
+}
+.sh .sh-btn-s:hover {
+  border-color: var(--sh-todo);
+  color: var(--sh-ink);
+}
+
+/* Quiet actions: underlined words. The padding gives them a 44 px target without moving the text. */
+.sh .sh-link {
+  display: inline-block;
+  margin: -11px 0;
+  padding: 11px 0;
+  border: 0;
+  background: none;
+  color: var(--sh-ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.sh .sh-link:hover,
+.sh .sh-link:focus {
+  color: var(--sh-ink);
+  text-decoration-thickness: 2px;
+}
+.sh .sh-link--danger,
+.sh .sh-link--danger:hover,
+.sh .sh-link--danger:focus {
+  color: var(--sh-danger);
+}
+.sh .sh-inline-form {
+  display: inline;
+  margin: 0;
+}
+
+/* ── The field ─────────────────────────────────────────────────────────── */
+
+.sh .sh-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--sh-field);
+}
+.sh .sh-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--sh-content);
+  margin: 0 var(--sh-edge);
+  padding: 36px 0;
+}
+/* The white mascot looks over the field's foot, at the content's right edge. */
+.sh .sh-mascot {
+  position: absolute;
+  z-index: 0;
+  inset-inline-end: max(var(--sh-edge), calc(100% - var(--sh-content) - var(--sh-edge)));
+  bottom: -34px;
+  width: 190px;
+  height: auto;
+  pointer-events: none;
+}
+.sh .sh-mascot--dark {
+  display: none;
+}
+[data-color-scheme='dark'] .sh .sh-mascot--light {
+  display: none;
+}
+[data-color-scheme='dark'] .sh .sh-mascot--dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-color-scheme='light']) .sh .sh-mascot--light {
+    display: none;
+  }
+  :root:not([data-color-scheme='light']) .sh .sh-mascot--dark {
+    display: block;
+  }
+}
+
+.sh .sh-hero-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 18px;
+  row-gap: 6px;
+  padding-inline-end: 220px;
+}
+.sh .sh-hero-title,
+.sh .sh-intro-title {
+  font-size: 44px;
+  font-weight: 740;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.sh .sh-hero-context {
+  max-width: 760px;
+  margin-top: 10px;
+  font-size: 17px;
+}
+.sh .sh-hero-context strong {
+  font-weight: 600;
+}
+.sh .sh-hero-action {
+  margin-top: 22px;
+}
+
+/* The status word beside the name: a dot and a word, no badge. */
+.sh .sh-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sh .sh-state i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sh-ink);
+}
+.sh .sh-state--attention i {
+  background: var(--sh-danger);
+}
+.sh .sh-state--setup i,
+.sh .sh-state--paused i,
+.sh .sh-state--off i,
+.sh .sh-state--noUrl i {
+  border: 2px solid var(--sh-ink);
+  background: transparent;
+}
+
+/* Before anything is connected: what it is, and the next step on the field. */
+.sh .sh-intro {
+  max-width: 760px;
+}
+.sh .sh-intro-lead {
+  max-width: 640px;
+  margin-top: 14px;
+  font-size: 17px;
+}
+.sh .sh-next {
+  max-width: 720px;
+  margin-top: 26px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: var(--sh-next);
+}
+.sh .sh-next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.sh .sh-next-text + .sh-next-actions {
+  margin-top: 16px;
+}
+.sh .sh-next-fine {
+  margin-top: 16px;
+  font-size: 15px;
+}
+/* An offer is a label beside the button: white on the mint. */
+.sh .sh-offer {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--sh-surface);
+  color: var(--sh-ink);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+/* ── The body below the field ──────────────────────────────────────────── */
+
+.sh .sh-body {
+  max-width: var(--sh-content);
+  margin: 0 var(--sh-edge);
+  padding: 40px 0 56px;
+}
+.sh .sh-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 72px;
+  align-items: start;
+}
+.sh .sh-cols-main > * + *,
+.sh .sh-cols-side > * + * {
+  margin-top: 44px;
+}
+.sh .sh-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 16px;
+  row-gap: 4px;
+}
+.sh .sh-sec-title {
+  font-size: 22px;
+  font-weight: 740;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+.sh .sh-rows {
+  margin-top: 14px;
+  border-top: 1px solid var(--sh-line);
+}
+.sh .sh-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
   border-bottom: 1px solid var(--sh-line);
 }
-.sh-ph-mark {
+.sh .sh-row-text {
   display: block;
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-}
-.sh-ph-text {
   flex: 1;
   min-width: 0;
 }
-.sh .sh-ph-title {
-  margin: 0;
-  padding: 0;
-  color: var(--sh-ink);
-  font-family: var(--sh-display);
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -.01em;
+.sh .sh-row-title {
+  display: block;
+  font-weight: 600;
 }
-.sh .sh-ph-sub {
-  margin: 0;
+.sh .sh-row-detail {
+  display: block;
+  margin-top: 2px;
   color: var(--sh-muted);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
+  font-size: 15px;
 }
 
-/* One row per site. */
-.sh .sh-sites {
+/* How it works: three numbered steps side by side. */
+.sh .sh-how {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--sh-line);
+}
+.sh .sh-how-num {
+  display: block;
+  color: var(--sh-muted);
+  font-size: 15px;
+}
+.sh .sh-how-title {
+  margin-top: 6px;
+  font-weight: 650;
+}
+.sh .sh-how-text {
+  margin-top: 4px;
+  color: var(--sh-muted);
+  font-size: 15px;
+}
+
+/* ── Checks ────────────────────────────────────────────────────────────── */
+
+.sh .sh-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--sh-line);
+}
+.sh .sh-step-mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+}
+.sh .sh-step-body {
+  min-width: 0;
+}
+.sh .sh-step-title {
+  font-weight: 600;
+}
+.sh .sh-step-detail {
+  margin-top: 2px;
+  color: var(--sh-muted);
+  font-size: 15px;
+}
+.sh .sh-tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--sh-signal);
+  color: var(--sh-on-mark);
+}
+.sh .sh-todo {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--sh-todo);
+  border-radius: 50%;
+}
+.sh .sh-problem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--sh-warn);
+  color: var(--sh-on-mark);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Done checks fold into one line: "3 of 3 done · Show". */
+.sh .sh-fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 54px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--sh-line);
   list-style: none;
+  cursor: pointer;
+}
+.sh .sh-fold summary::-webkit-details-marker {
+  display: none;
+}
+.sh .sh-fold summary .sh-link {
   margin: 0;
   padding: 0;
 }
-.sh-site + .sh-site {
+.sh .sh-fold .sh-fold-hide,
+.sh .sh-fold[open] .sh-fold-show {
+  display: none;
+}
+.sh .sh-fold[open] .sh-fold-hide {
+  display: inline-block;
+}
+/* When every check is done, the fold is the section's only line. */
+.sh .sh-sec-head + .sh-fold {
+  margin-top: 14px;
   border-top: 1px solid var(--sh-line);
 }
-.sh-site--connected {
-  background: var(--sh-inset);
+
+/* ── Numbers and facts ─────────────────────────────────────────────────── */
+
+.sh .sh-number {
+  margin-top: 10px;
+  font-size: 44px;
+  font-weight: 740;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
 }
-.sh-row {
+.sh .sh-number-note {
+  margin-top: 4px;
+  color: var(--sh-muted);
+  font-size: 15px;
+}
+.sh .sh-fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--sh-line);
+}
+.sh .sh-fact dt {
+  flex: none;
+  color: var(--sh-muted);
+  font-weight: 400;
+}
+/* A long address gives way; the label never does. */
+.sh .sh-fact dd {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  text-align: end;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sh .sh-fact dd .sh-mono {
+  overflow-wrap: normal;
+}
+.sh .sh-fact dd:has(.sh-pill) {
+  white-space: normal;
+}
+.sh .sh-facts-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 18px;
+  font-size: 15px;
+}
+
+.sh .sh-facts-foot--end {
+  justify-content: flex-end;
+}
+
+/* A state in words with a dot, on white. */
+/* Inline, so a label that wraps keeps its dot beside the first word. */
+.sh .sh-pill {
+  display: inline;
+  font-weight: 600;
+}
+.sh .sh-pill i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-inline-end: 8px;
+  border-radius: 50%;
+  background: var(--sh-muted);
+  vertical-align: 1px;
+}
+.sh .sh-pill--live i,
+.sh .sh-pill--check-found i {
+  background: var(--sh-signal);
+}
+.sh .sh-pill--attention i,
+.sh .sh-pill--noUrl i,
+.sh .sh-pill--check-missing i,
+.sh .sh-pill--check-stale i,
+.sh .sh-pill--check-duplicate i {
+  background: var(--sh-warn);
+}
+.sh .sh-pill--setup i,
+.sh .sh-pill--check-unknown i {
+  border: 2px solid var(--sh-muted);
+  background: transparent;
+}
+
+/* ── Notices: soft tinted blocks ───────────────────────────────────────── */
+
+.sh .sh-notes > .sh-note {
+  margin-bottom: 16px;
+}
+.sh .sh-notes > .sh-note:last-child {
+  margin-bottom: 32px;
+}
+.sh .sh-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--sh-info-note);
+}
+.sh .sh-note-icon {
+  flex: none;
+  margin-top: 1px;
+  color: var(--sh-ink);
+}
+.sh .sh-note--attention {
+  background: var(--sh-warn-note);
+}
+.sh .sh-note--attention .sh-note-icon {
+  color: var(--sh-warn);
+}
+.sh .sh-note--danger {
+  background: var(--sh-danger-note);
+}
+.sh .sh-note--danger .sh-note-icon {
+  color: var(--sh-danger);
+}
+.sh .sh-note-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sh .sh-note-text strong {
+  font-weight: 600;
+}
+
+/* ── Several sites: one row each ───────────────────────────────────────── */
+
+.sh .sh-sites {
+  margin-top: 14px;
+  border-top: 1px solid var(--sh-line);
+}
+
+.sh .sh-site {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--sh-line);
+}
+.sh .sh-site-row {
   display: grid;
-  grid-template-columns: minmax(0, .9fr) 150px minmax(0, 1.3fr) auto;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1.25fr) auto;
+  gap: 24px;
   align-items: center;
-  padding: 16px 20px;
 }
-.sh-row-name {
+.sh .sh-site-name {
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
 }
 .sh .sh-name {
-  margin: 0;
-  padding: 0;
-  color: var(--sh-ink);
-  font-family: var(--sh-text);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.35;
-  letter-spacing: 0;
   overflow-wrap: anywhere;
 }
-.sh-host {
+/* In a narrow row the address gives way (the whole of it is in the title). */
+.sh .sh-host {
+  overflow: hidden;
   color: var(--sh-muted);
-  font-size: 13px;
-  overflow-wrap: anywhere;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.sh-host.sh-mono {
-  font-size: 12.5px;
+.sh .sh-host.sh-mono {
+  overflow-wrap: normal;
 }
-.sh-row-summary {
-  color: var(--sh-muted);
-  font-size: 13px;
-  line-height: 1.45;
+.sh .sh-site-summary {
   min-width: 0;
+  color: var(--sh-muted);
+  font-size: 15px;
 }
-.sh-num {
+.sh .sh-num {
   color: var(--sh-ink);
-  font-family: var(--sh-display);
-  font-size: 17px;
-  font-weight: 700;
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -.01em;
 }
-.sh-row-action {
+.sh .sh-site-action {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px;
+  gap: 8px 20px;
 }
-
-/* A connected site's facts, beneath its row. */
-.sh-detail {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 0 20px 16px;
+.sh .sh-site-action .sh-quiet {
+  font-size: 15px;
 }
-.sh-detail-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 20px;
-  align-items: end;
-}
-.sh .sh-facts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px 20px;
-  margin: 0;
-  padding: 0;
-}
-.sh-fact {
-  min-width: 0;
-}
-.sh .sh-fact dt {
-  margin: 0;
-  color: var(--sh-muted);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-.sh .sh-fact dd {
-  margin: 2px 0 0;
-  color: var(--sh-ink);
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-.sh .sh-fact dd.sh-strong {
-  font-weight: 600;
-}
-.sh-detail-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px;
-}
-.sh-detail-actions form {
-  margin: 0;
-}
-
-/* Status pills: a dot and a word. */
-.sh-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  max-width: 100%;
-  border-radius: 999px;
-  padding: 2px 10px;
-  background: var(--sh-n-bg);
-  color: var(--sh-ink);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 20px;
-  white-space: nowrap;
-}
-.sh-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  flex-shrink: 0;
-  background: var(--sh-muted);
-}
-.sh-pill--live,
-.sh-pill--check-found {
-  background: var(--sh-live-bg);
-  color: var(--sh-live-fg);
-}
-.sh-pill--live .sh-dot,
-.sh-pill--check-found .sh-dot {
-  background: var(--sh-signal);
-}
-.sh-pill--setup,
-.sh-pill--check-unknown {
-  color: var(--sh-muted);
-}
-.sh-pill--setup .sh-dot,
-.sh-pill--check-unknown .sh-dot {
-  background: transparent;
-  border: 1.5px solid currentColor;
-}
-.sh-pill--attention,
-.sh-pill--noUrl,
-.sh-pill--check-missing,
-.sh-pill--check-stale,
-.sh-pill--check-duplicate {
-  background: var(--sh-warn-bg);
-  color: var(--sh-warn);
-}
-.sh-pill--attention .sh-dot,
-.sh-pill--noUrl .sh-dot,
-.sh-pill--check-missing .sh-dot,
-.sh-pill--check-stale .sh-dot,
-.sh-pill--check-duplicate .sh-dot {
-  background: var(--sh-warn);
-}
-/* Check results can be a sentence; let those wrap. */
-.sh-fact .sh-pill {
-  white-space: normal;
-  border-radius: 12px;
-}
-
-/* Buttons: one mint per screen, the rest outline or text. */
-.sh .sh-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 36px;
-  margin: 0;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  font-family: var(--sh-text);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.2;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color .15s, color .15s;
-}
-.sh .sh-btn:focus-visible {
-  outline: 2px solid var(--sh-brand);
-  outline-offset: 2px;
-}
-.sh .sh-btn svg {
-  flex-shrink: 0;
-}
-.sh .sh-btn-p,
-.sh .sh-btn-p:visited {
-  background: #64F5A2;
-  color: #202932;
-  box-shadow: inset 0 0 0 1px rgba(12, 131, 75, .22);
-}
-.sh .sh-btn-p:hover,
-.sh .sh-btn-p:focus {
-  background: #55EA95;
-  color: #202932;
-}
-.sh .sh-btn-s,
-.sh .sh-btn-s:visited {
-  background: var(--sh-card);
-  color: var(--sh-ink);
-  box-shadow: inset 0 0 0 1px var(--sh-hair), var(--sh-shadow);
-}
-.sh .sh-btn-s:hover,
-.sh .sh-btn-s:focus {
-  background: var(--sh-hover);
-  color: var(--sh-ink);
-}
-.sh .sh-btn-g,
-.sh .sh-btn-g:visited {
-  padding: 0 10px;
-  color: var(--sh-brand);
-}
-.sh .sh-btn-g:hover,
-.sh .sh-btn-g:focus {
-  background: var(--sh-hover);
-  color: var(--sh-brand);
-}
-.sh .sh-btn-x {
-  padding: 0 10px;
-  color: var(--sh-danger);
-}
-.sh .sh-btn-x:hover,
-.sh .sh-btn-x:focus {
-  background: var(--sh-danger-bg);
-  color: var(--sh-danger);
-}
-
-/* Notices: what happened in bold, what it means muted. */
-.sh-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  border: 1px solid var(--sh-line);
-  border-radius: 10px;
-  padding: 12px 14px;
-  background: var(--sh-n-bg);
-  font-size: 14px;
-  line-height: 1.5;
-}
-.sh-note-icon {
-  flex-shrink: 0;
-  margin-top: 2px;
-  color: var(--sh-brand);
-}
-.sh-note--attention {
-  background: var(--sh-warn-bg);
-  border-color: var(--sh-warn-line);
-}
-.sh-note--attention .sh-note-icon {
-  color: var(--sh-warn);
-}
-.sh-note--danger {
-  background: var(--sh-danger-bg);
-  border-color: var(--sh-danger-line);
-}
-.sh-note--danger .sh-note-icon {
-  color: var(--sh-danger);
-}
-.sh .sh-note-text {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-.sh .sh-note-text strong {
-  font-weight: 600;
-}
-.sh-note-action {
-  margin: -4px 0;
-}
-
-.sh-empty {
-  padding: 20px;
-}
-
-/* The consent line under the sites. */
-.sh-foot {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px 20px;
-  border-top: 1px solid var(--sh-line);
-  background: var(--sh-inset);
-  color: var(--sh-muted);
-  font-size: 13px;
-  line-height: 1.5;
-}
-.sh-foot svg {
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-.sh .sh-foot p {
-  margin: 0;
-}
-
-/* Narrow module frames: name and status on one line, the rest beneath. */
-@media (max-width: 900px) {
-  .sh-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 10px 16px;
+/* Every row shares the same columns, whatever its words and button. */
+@media (min-width: 1101px) {
+  @supports (grid-template-columns: subgrid) {
+    .sh .sh-sites {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) max-content minmax(0, 1fr) max-content;
+      column-gap: 32px;
+    }
+    .sh .sh-site,
+    .sh .sh-site-row {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+    }
+    .sh .sh-site-detail {
+      grid-column: 1 / -1;
+    }
   }
-  .sh-row-status {
+}
+
+/* A connected site's facts beneath its row, as label/value lines in two columns. */
+.sh .sh-site-detail {
+  margin-top: 16px;
+}
+.sh .sh-site-detail .sh-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+  margin-top: 0;
+}
+.sh .sh-site-detail .sh-facts-foot {
+  justify-content: flex-start;
+  margin-top: 14px;
+}
+.sh .sh-site-detail .sh-note {
+  margin-top: 16px;
+}
+
+/* The consent line, quiet, under the checks or the sites. */
+.sh .sh-foot {
+  max-width: 760px;
+  color: var(--sh-muted);
+  font-size: 15px;
+}
+.sh .sh-sec + .sh-foot {
+  margin-top: 32px;
+}
+.sh .sh-cols + .sh-foot {
+  margin-top: 56px;
+}
+.sh .sh-after {
+  margin-top: 56px;
+}
+
+/* ── Narrow module frames ──────────────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .sh .sh-site-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 24px;
+  }
+  .sh .sh-site-status {
     grid-column: 2;
     grid-row: 1;
     justify-self: end;
   }
-  .sh-row-summary,
-  .sh-row-action {
+  .sh .sh-site-summary,
+  .sh .sh-site-action {
     grid-column: 1 / -1;
   }
-  .sh-row-action {
+  .sh .sh-site-action {
     justify-content: flex-start;
   }
-  .sh-detail-main {
+  .sh .sh-site-action .sh-btn {
+    order: -1;
+  }
+}
+
+@media (max-width: 960px) {
+  .sh .sh-cols {
     grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
   }
-  .sh .sh-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 782px) {
+  .sh {
+    --sh-edge: 16px;
   }
-  .sh-detail-actions {
-    justify-content: flex-start;
-    margin-inline-start: -10px;
+  .sh .sh-hero-inner {
+    padding: 24px 0 28px;
+  }
+  .sh .sh-hero-name {
+    padding-inline-end: 0;
+  }
+  .sh .sh-hero-title,
+  .sh .sh-intro-title {
+    font-size: 31px;
+  }
+  .sh .sh-hero-context,
+  .sh .sh-intro-lead {
+    font-size: 16px;
+  }
+  /* Once connected the name and its status need the width; before, the mascot sits beside the headline. */
+  .sh .sh-mascot {
+    top: 22px;
+    bottom: auto;
+    inset-inline-end: 8px;
+    width: 92px;
+  }
+  .sh .sh-hero:not(.sh-hero--intro) .sh-mascot {
+    visibility: hidden;
+  }
+  .sh .sh-intro-title {
+    padding-inline-end: 88px;
+  }
+  .sh .sh-next {
+    padding: 18px;
+  }
+  .sh .sh-next-actions .sh-btn,
+  .sh .sh-hero-action .sh-btn {
+    width: 100%;
+    white-space: normal;
+  }
+  .sh .sh-body {
+    padding-top: 28px;
+  }
+  .sh .sh-how {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .sh .sh-fact dd {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .sh .sh-fact dd .sh-mono {
+    overflow-wrap: anywhere;
+  }
+  .sh .sh-site-detail .sh-facts {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

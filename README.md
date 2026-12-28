@@ -1,6 +1,6 @@
 # SignalHost Server-Side Tagging for Google Tag Manager (TYPO3 extension)
 
-[SignalHost](https://signalhost.io) hosts **server-side Google Tag Manager (sGTM)** for your TYPO3 sites. Your pages send their analytics and conversion data to your own tagging server first, and from there to Google Analytics 4, Google Ads, Meta (Facebook) Conversions API and TikTok Events API. Every request leaves your site in a form ad blockers do not recognise, so you see the visitors and conversions a browser tag misses.
+[SignalHost](https://signalhost.io) hosts **server-side Google Tag Manager (sGTM)** for your TYPO3 sites. Your pages send their analytics and conversion data to your own tagging server first, and from there to Google Analytics 4, Google Ads, Meta (Facebook) Conversions API and TikTok Events API. SignalHost operates the tagging server in Germany. Paid plans support custom domains and ad destinations. Consent and destination settings affect reporting.
 
 This extension connects a TYPO3 site to SignalHost with one click and keeps the tracking loader on every page of it, up to date. There is no code to paste.
 
@@ -11,7 +11,7 @@ This extension connects a TYPO3 site to SignalHost with one click and keeps the 
 
 ## Setup
 
-1. Install the extension: `composer require signalhost/server-side-tagging` (Composer mode), or from the Extension Manager (classic mode).
+1. Install the extension. Composer mode: run `composer require signalhost/server-side-tagging` in your project's folder. Classic mode, without Composer: open **Admin Tools › Extensions** (**System › Extensions** on TYPO3 14), choose **Get Extensions**, press **Update now**, search for `signalhost_server_side_tagging` and press **Import and Install**.
 2. In the TYPO3 backend, open **Sites › SignalHost** (TYPO3 13: **Site Management › SignalHost**). Administrators only.
 3. Press **Connect with SignalHost** in the row of the site you want to track, sign in at [signalhost.io](https://signalhost.io) (or create a free account) and pick a container, or create one in a few minutes. It is built in your own Google account, so it stays yours.
 4. You come back to TYPO3, and the loader is on every page of that site. The site's row shows whether your home page carries it.
@@ -22,7 +22,7 @@ Each site of a multi-site installation is connected on its own. SignalHost sends
 
 - Server-side tagging with your own tagging address (`yourname.signalhost.io`, or your own domain such as `metrics.example.com`, which the extension switches to by itself when it goes live).
 - Google Analytics 4, Google Ads conversions, Meta Conversions API and TikTok Events API, configured on signalhost.io — no further TYPO3 extensions.
-- Requests are encoded so filter lists such as EasyPrivacy do not block them.
+- The loader encodes request paths. Browser extensions can still block requests.
 - Follows your cookie banner through Google Consent Mode.
 - The loader is added to the response after TYPO3's page cache, so pages cached before you connected carry it too, and no cache ever needs flushing.
 - Sites that enforce TYPO3's Content Security Policy get the nonce on the loader and the tagging address in the policy.
@@ -50,4 +50,4 @@ $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['signalhost_server_side_tagging']['api
 
 ## Licence
 
-GPL-2.0-or-later. The bundled fonts in `Resources/Public/Fonts/` (Red Hat Display, Red Hat Text) are under the SIL Open Font License 1.1; their licences are beside them. Made by the Algorithmo Server-Side Tag Manager Team, Algorithmo GmbH — [signalhost.io](https://signalhost.io), hello@signalhost.io.
+GPL-2.0-or-later. The bundled font in `Resources/Public/Fonts/` (Geist) is under the SIL Open Font License 1.1; its licence, `OFL-geist.txt`, is beside it. Made by the Algorithmo Server-Side Tag Manager Team, Algorithmo GmbH — [signalhost.io](https://signalhost.io), hello@signalhost.io.

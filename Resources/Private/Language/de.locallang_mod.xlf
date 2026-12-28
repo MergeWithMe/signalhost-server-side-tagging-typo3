@@ -12,8 +12,8 @@
 				<target state="translated">Serverseitiger Google Tag Manager für deine Websites</target>
 			</trans-unit>
 			<trans-unit id="mlang_labels_tabdescr" resname="mlang_labels_tabdescr">
-				<source>Connect your TYPO3 sites to SignalHost: server-side Google Tag Manager (sGTM) hosting, with the tracking loader on every page, past ad blockers.</source>
-				<target state="translated">Verbinde deine TYPO3-Websites mit SignalHost: serverseitiges Google Tag Manager (sGTM) Hosting, mit dem Tracking-Loader auf jeder Seite, vorbei an Werbeblockern.</target>
+				<source>Connect your TYPO3 sites to SignalHost: server-side Google Tag Manager (sGTM) hosting, with the tracking loader on every page.</source>
+				<target state="translated">Verbinde deine TYPO3-Websites mit SignalHost: serverseitiges Google Tag Manager (sGTM) Hosting, mit dem Tracking-Loader auf jeder Seite.</target>
 			</trans-unit>
 		</body>
 	</file>

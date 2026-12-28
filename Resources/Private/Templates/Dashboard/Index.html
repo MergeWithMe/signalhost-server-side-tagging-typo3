@@ -5,67 +5,285 @@
 
 <f:layout name="Module" />
 
+<f:comment>
+    The SignalHost screen in the house style every SignalHost plugin shares: the mint field on top
+    (the white mascot looking over its lower edge, the name with its status word, the ONE dark
+    button), then lines on white below it. One site looks like the WordPress screen: checks and
+    the number beside the connection. Several sites get one row each beneath the field.
+</f:comment>
 <f:section name="Content">
     <div class="sh">
-        <section class="sh-card" aria-labelledby="signalhost-title">
-            <header class="sh-ph">
-                <img class="sh-ph-mark" src="{f:uri.resource(path: 'EXT:signalhost_server_side_tagging/Resources/Public/Images/mark.png')}" alt="" width="36" height="36">
-                <div class="sh-ph-text">
-                    <h1 class="sh-ph-title" id="signalhost-title">SignalHost</h1>
-                    <p class="sh-ph-sub">
-                        <f:if condition="{siteCount} == 1">
-                            <f:then><f:translate key="header.count.one" extensionName="SignalhostServerSideTagging" /></f:then>
-                            <f:else><f:translate key="header.count.other" extensionName="SignalhostServerSideTagging" arguments="{0: siteCount}" /></f:else>
-                        </f:if>
-                        <f:if condition="{siteCount}"> · <f:translate key="header.live" extensionName="SignalhostServerSideTagging" arguments="{0: liveCount}" /></f:if>
-                    </p>
-                </div>
-            </header>
-
-            <f:if condition="{sites}">
-                <f:then>
-                    <ul class="sh-sites">
-                        <f:for each="{sites}" as="site">
-                            <li class="sh-site{f:if(condition: site.connected, then: ' sh-site--connected')}" id="signalhost-site-{site.id}">
-                                <div class="sh-row">
-                                    <div class="sh-row-name">
-                                        <h2 class="sh-name" id="signalhost-name-{site.id}">{site.name}</h2>
-                                        <f:if condition="{site.url}">
-                                            <f:then><span class="sh-host sh-mono">{site.host}</span></f:then>
-                                            <f:else><span class="sh-host"><f:translate key="site.noAddress" extensionName="SignalhostServerSideTagging" /></span></f:else>
-                                        </f:if>
-                                    </div>
-                                    <div class="sh-row-status">
-                                        <span class="sh-pill sh-pill--{site.status}"><span class="sh-dot" aria-hidden="true"></span><f:translate key="pill.{site.status}" extensionName="SignalhostServerSideTagging" /></span>
-                                    </div>
-                                    <div class="sh-row-summary"><f:render section="Summary" arguments="{site: site, apiHost: apiHost}" /></div>
-                                    <div class="sh-row-action"><f:render section="Action" arguments="{site: site}" /></div>
-                                </div>
-                                <f:if condition="{site.connected}">
-                                    <f:render section="Detail" arguments="{site: site}" />
-                                </f:if>
-                            </li>
-                        </f:for>
-                    </ul>
-                </f:then>
-                <f:else>
-                    <div class="sh-empty">
-                        <f:render section="Notice" arguments="{type: 'info', text: '{f:translate(key: \'site.none\', extensionName: \'SignalhostServerSideTagging\')}', actionUrl: siteConfigUrl, actionLabel: '{f:translate(key: \'action.siteConfig\', extensionName: \'SignalhostServerSideTagging\')}'}" />
-                    </div>
-                </f:else>
-            </f:if>
-
-            <f:if condition="{connectedCount}">
-                <footer class="sh-foot">
-                    <f:render section="Icon" arguments="{name: 'info', size: 16}" />
-                    <p><f:translate key="consent" extensionName="SignalhostServerSideTagging" /></p>
-                </footer>
-            </f:if>
-        </section>
+        <f:if condition="{siteCount} == 1">
+            <f:then>
+                <f:for each="{sites}" as="site">
+                    <f:if condition="{site.connected}">
+                        <f:then><f:render section="OneConnected" arguments="{site: site}" /></f:then>
+                        <f:else><f:render section="OneIntro" arguments="{site: site, apiHost: apiHost}" /></f:else>
+                    </f:if>
+                </f:for>
+            </f:then>
+            <f:else>
+                <f:if condition="{sites}">
+                    <f:then><f:render section="Many" arguments="{_all}" /></f:then>
+                    <f:else><f:render section="NoSite" arguments="{siteConfigUrl: siteConfigUrl}" /></f:else>
+                </f:if>
+            </f:else>
+        </f:if>
     </div>
 </f:section>
 
-<f:comment>The row's one line: 7-day requests when live, a plain sentence otherwise.</f:comment>
+<f:comment>── One site, not connected yet: what it is, and the one next step on the field. ──</f:comment>
+<f:section name="OneIntro">
+    <header class="sh-hero sh-hero--intro" aria-labelledby="signalhost-title">
+        <div class="sh-hero-inner">
+            <div class="sh-intro">
+                <h1 class="sh-intro-title" id="signalhost-title"><f:translate key="intro.headline" extensionName="SignalhostServerSideTagging" /></h1>
+                <p class="sh-intro-lead"><f:translate key="intro.lead" extensionName="SignalhostServerSideTagging" /></p>
+                <span class="sh-sr" id="signalhost-name-{site.id}">{site.name}</span>
+                <div class="sh-next">
+                    <f:if condition="{site.url}">
+                        <f:then>
+                            <f:if condition="{site.here}">
+                                <f:then>
+                                    <div class="sh-next-actions">
+                                        <f:render section="ConnectButton" arguments="{site: site, class: 'sh-btn sh-btn-p sh-btn-lg', arrow: 1}" />
+                                        <span class="sh-offer"><f:translate key="offer.free" extensionName="SignalhostServerSideTagging" /></span>
+                                    </div>
+                                    <p class="sh-next-fine">
+                                        <f:translate key="intro.fine" extensionName="SignalhostServerSideTagging" arguments="{0: apiHost}" />
+                                        <f:render section="SignupLink" arguments="{site: site, class: 'sh-link'}" />
+                                    </p>
+                                </f:then>
+                                <f:else>
+                                    <p class="sh-next-text"><f:translate key="site.otherHost" extensionName="SignalhostServerSideTagging" arguments="{0: site.host}" /></p>
+                                    <div class="sh-next-actions">
+                                        <a href="{site.openThere}" target="_top" class="sh-btn sh-btn-p sh-btn-lg"><f:translate key="action.openThere" extensionName="SignalhostServerSideTagging" arguments="{0: site.host}" /><f:render section="Icon" arguments="{name: 'arrow', size: 18}" /></a>
+                                    </div>
+                                </f:else>
+                            </f:if>
+                        </f:then>
+                        <f:else>
+                            <p class="sh-next-text"><f:translate key="site.noUrl" extensionName="SignalhostServerSideTagging" /></p>
+                            <f:if condition="{site.siteConfigUrl}">
+                                <div class="sh-next-actions">
+                                    <a href="{site.siteConfigUrl}" class="sh-btn sh-btn-p sh-btn-lg"><f:translate key="action.siteConfig" extensionName="SignalhostServerSideTagging" /><f:render section="Icon" arguments="{name: 'arrow', size: 18}" /></a>
+                                </div>
+                            </f:if>
+                        </f:else>
+                    </f:if>
+                </div>
+            </div>
+        </div>
+        <f:render section="Mascot" />
+    </header>
+    <div class="sh-body">
+        <f:render section="Welcome" />
+    </div>
+</f:section>
+
+<f:comment>── No site in this installation yet. ──</f:comment>
+<f:section name="NoSite">
+    <header class="sh-hero sh-hero--intro" aria-labelledby="signalhost-title">
+        <div class="sh-hero-inner">
+            <div class="sh-intro">
+                <h1 class="sh-intro-title" id="signalhost-title"><f:translate key="intro.headline" extensionName="SignalhostServerSideTagging" /></h1>
+                <p class="sh-intro-lead"><f:translate key="intro.lead" extensionName="SignalhostServerSideTagging" /></p>
+                <div class="sh-next">
+                    <p class="sh-next-text"><f:translate key="site.none" extensionName="SignalhostServerSideTagging" /></p>
+                    <f:if condition="{siteConfigUrl}">
+                        <div class="sh-next-actions">
+                            <a href="{siteConfigUrl}" class="sh-btn sh-btn-p sh-btn-lg"><f:translate key="action.siteConfig" extensionName="SignalhostServerSideTagging" /><f:render section="Icon" arguments="{name: 'arrow', size: 18}" /></a>
+                        </div>
+                    </f:if>
+                </div>
+            </div>
+        </div>
+        <f:render section="Mascot" />
+    </header>
+    <div class="sh-body">
+        <f:render section="Welcome" />
+    </div>
+</f:section>
+
+<f:comment>── Below the intro field: how it works, and what you get. ──</f:comment>
+<f:section name="Welcome">
+    <div class="sh-cols">
+        <div class="sh-cols-main">
+            <section class="sh-sec" aria-labelledby="signalhost-how">
+                <div class="sh-sec-head">
+                    <h2 class="sh-sec-title" id="signalhost-how"><f:translate key="how.title" extensionName="SignalhostServerSideTagging" /></h2>
+                    <span class="sh-muted"><f:translate key="how.time" extensionName="SignalhostServerSideTagging" /></span>
+                </div>
+                <ol class="sh-how">
+                    <f:for each="{0: 1, 1: 2, 2: 3}" as="n">
+                        <li>
+                            <span class="sh-how-num" aria-hidden="true">{n}</span>
+                            <p class="sh-how-title"><span class="sh-sr">{n}. </span><f:translate key="how.{n}.title" extensionName="SignalhostServerSideTagging" /></p>
+                            <p class="sh-how-text"><f:translate key="how.{n}.text" extensionName="SignalhostServerSideTagging" /></p>
+                        </li>
+                    </f:for>
+                </ol>
+            </section>
+        </div>
+        <div class="sh-cols-side">
+            <section class="sh-sec" aria-labelledby="signalhost-get">
+                <h2 class="sh-sec-title" id="signalhost-get"><f:translate key="get.title" extensionName="SignalhostServerSideTagging" /></h2>
+                <ul class="sh-rows">
+                    <f:for each="{0: 1, 1: 2, 2: 3}" as="n">
+                        <li class="sh-row">
+                            <span class="sh-row-text">
+                                <span class="sh-row-title"><f:translate key="get.{n}.title" extensionName="SignalhostServerSideTagging" /></span>
+                                <span class="sh-row-detail"><f:translate key="get.{n}.text" extensionName="SignalhostServerSideTagging" /></span>
+                            </span>
+                        </li>
+                    </f:for>
+                </ul>
+            </section>
+        </div>
+    </div>
+</f:section>
+
+<f:comment>── One site, connected: name and status on the field, checks beside the number and the connection. ──</f:comment>
+<f:section name="OneConnected">
+    <header class="sh-hero" aria-labelledby="signalhost-title">
+        <div class="sh-hero-inner">
+            <div class="sh-hero-name">
+                <h1 class="sh-hero-title" id="signalhost-title">SignalHost</h1>
+                <f:render section="State" arguments="{status: site.status}" />
+                <span class="sh-sr" id="signalhost-name-{site.id}">{site.name}</span>
+            </div>
+            <p class="sh-hero-context">
+                <f:if condition="{site.payload}">
+                    <f:then>
+                        <f:if condition="{site.payload.container_name}">
+                            <f:translate key="context.container" extensionName="SignalhostServerSideTagging" /> <strong>{site.payload.container_name}</strong> ·
+                        </f:if>
+                        <f:translate key="context.loadsFrom" extensionName="SignalhostServerSideTagging" /> <span class="sh-mono">{site.payload.host}</span>
+                    </f:then>
+                    <f:else>{site.name} · <span class="sh-mono">{site.host}</span></f:else>
+                </f:if>
+            </p>
+            <f:if condition="{site.payload}">
+                <div class="sh-hero-action">
+                    <a href="{site.payload.dashboard_url}" target="_blank" rel="noopener" class="sh-btn sh-btn-p">
+                        <f:translate key="action.open" extensionName="SignalhostServerSideTagging" />
+                        <f:render section="Icon" arguments="{name: 'external', size: 18}" />
+                    </a>
+                </div>
+            </f:if>
+        </div>
+        <f:render section="Mascot" />
+    </header>
+    <div class="sh-body">
+        <div class="sh-notes"><f:render section="Notices" arguments="{site: site, one: 1}" /></div>
+        <div class="sh-cols">
+            <div class="sh-cols-main">
+                <section class="sh-sec" aria-labelledby="signalhost-checks">
+                    <div class="sh-sec-head">
+                        <h2 class="sh-sec-title" id="signalhost-checks"><f:translate key="{site.checks.heading}" extensionName="SignalhostServerSideTagging" /></h2>
+                        <a href="{site.refreshUrl}" class="sh-link"><f:translate key="action.refresh" extensionName="SignalhostServerSideTagging" /></a>
+                    </div>
+                    <f:if condition="{site.checks.done} < {site.checks.total}">
+                        <ol class="sh-rows sh-steps">
+                            <f:for each="{site.checks.steps}" as="step">
+                                <f:if condition="{step.state} != 'done'">
+                                    <f:render section="Step" arguments="{step: step, site: site}" />
+                                </f:if>
+                            </f:for>
+                        </ol>
+                    </f:if>
+                    <f:if condition="{site.checks.done}">
+                        <details class="sh-fold">
+                            <summary>
+                                <span class="sh-muted"><f:translate key="checks.done" extensionName="SignalhostServerSideTagging" arguments="{0: site.checks.done, 1: site.checks.total}" /></span>
+                                <span class="sh-link sh-fold-show"><f:translate key="checks.show" extensionName="SignalhostServerSideTagging" /></span>
+                                <span class="sh-link sh-fold-hide"><f:translate key="checks.hide" extensionName="SignalhostServerSideTagging" /></span>
+                            </summary>
+                            <ol class="sh-steps">
+                                <f:for each="{site.checks.steps}" as="step">
+                                    <f:if condition="{step.state} == 'done'">
+                                        <f:render section="Step" arguments="{step: step, site: site}" />
+                                    </f:if>
+                                </f:for>
+                            </ol>
+                        </details>
+                    </f:if>
+                </section>
+            </div>
+            <div class="sh-cols-side">
+                <f:if condition="{site.payload}">
+                    <section class="sh-sec" aria-labelledby="signalhost-views">
+                        <h2 class="sh-sec-title" id="signalhost-views"><f:translate key="views.title" extensionName="SignalhostServerSideTagging" /></h2>
+                        <p class="sh-number"><f:render section="Number" arguments="{value: site.payload.hits_7d}" /></p>
+                        <p class="sh-number-note"><f:translate key="views.note" extensionName="SignalhostServerSideTagging" /></p>
+                    </section>
+                </f:if>
+                <section class="sh-sec" aria-labelledby="signalhost-connection">
+                    <h2 class="sh-sec-title" id="signalhost-connection"><f:translate key="connection.title" extensionName="SignalhostServerSideTagging" /></h2>
+                    <f:render section="Facts" arguments="{site: site}" />
+                    <div class="sh-facts-foot sh-facts-foot--end">
+                        <f:render section="Disconnect" arguments="{site: site}" />
+                    </div>
+                </section>
+            </div>
+        </div>
+        <p class="sh-foot"><f:translate key="consent" extensionName="SignalhostServerSideTagging" /></p>
+    </div>
+</f:section>
+
+<f:comment>── Several sites: one row each, a connected site's facts beneath its row. ──</f:comment>
+<f:section name="Many">
+    <header class="sh-hero" aria-labelledby="signalhost-title">
+        <div class="sh-hero-inner">
+            <div class="sh-hero-name">
+                <h1 class="sh-hero-title" id="signalhost-title">SignalHost</h1>
+            </div>
+            <p class="sh-hero-context">
+                <f:translate key="header.sites" extensionName="SignalhostServerSideTagging" arguments="{0: siteCount}" /> · <f:translate key="header.live" extensionName="SignalhostServerSideTagging" arguments="{0: liveCount}" />
+            </p>
+        </div>
+        <f:render section="Mascot" />
+    </header>
+    <div class="sh-body">
+        <section class="sh-sec" aria-labelledby="signalhost-sites">
+            <h2 class="sh-sec-title" id="signalhost-sites"><f:translate key="sites.title" extensionName="SignalhostServerSideTagging" /></h2>
+            <ul class="sh-sites">
+                <f:for each="{sites}" as="site">
+                    <li class="sh-site" id="signalhost-site-{site.id}">
+                        <div class="sh-site-row">
+                            <div class="sh-site-name">
+                                <h3 class="sh-name" id="signalhost-name-{site.id}">{site.name}</h3>
+                                <f:if condition="{site.url}">
+                                    <f:then><span class="sh-host sh-mono" title="{site.host}">{site.host}</span></f:then>
+                                    <f:else><span class="sh-host"><f:translate key="site.noAddress" extensionName="SignalhostServerSideTagging" /></span></f:else>
+                                </f:if>
+                            </div>
+                            <div class="sh-site-status"><f:render section="Pill" arguments="{tone: site.status, label: '{f:translate(key: \'pill.{site.status}\', extensionName: \'SignalhostServerSideTagging\')}'}" /></div>
+                            <div class="sh-site-summary"><f:render section="Summary" arguments="{site: site, apiHost: apiHost}" /></div>
+                            <div class="sh-site-action"><f:render section="Action" arguments="{site: site}" /></div>
+                        </div>
+                        <f:if condition="{site.connected}">
+                            <div class="sh-site-detail">
+                                <f:render section="Facts" arguments="{site: site, check: 1}" />
+                                <div class="sh-facts-foot">
+                                    <a href="{site.refreshUrl}" class="sh-link" aria-describedby="signalhost-name-{site.id}"><f:translate key="action.refresh" extensionName="SignalhostServerSideTagging" /></a>
+                                    <f:render section="Disconnect" arguments="{site: site}" />
+                                </div>
+                                <f:render section="Notices" arguments="{site: site}" />
+                            </div>
+                        </f:if>
+                    </li>
+                </f:for>
+            </ul>
+        </section>
+        <f:if condition="{connectedCount}">
+            <f:then><p class="sh-foot"><f:translate key="consent" extensionName="SignalhostServerSideTagging" /></p></f:then>
+            <f:else><div class="sh-after"><f:render section="Welcome" /></div></f:else>
+        </f:if>
+    </div>
+</f:section>
+
+<f:comment>The row's one line: 7-day page views when live, a plain sentence otherwise.</f:comment>
 <f:section name="Summary">
     <f:switch expression="{site.status}">
         <f:case value="live"><f:render section="Hits" arguments="{site: site}" /></f:case>
@@ -83,22 +301,24 @@
 </f:section>
 
 <f:section name="Hits">
-    <strong class="sh-num"><f:format.number decimals="0" thousandsSeparator="{f:translate(key: 'format.thousands', extensionName: 'SignalhostServerSideTagging')}">{site.payload.hits_7d}</f:format.number></strong>
+    <strong class="sh-num"><f:render section="Number" arguments="{value: site.payload.hits_7d}" /></strong>
     <f:translate key="summary.hits" extensionName="SignalhostServerSideTagging" />
 </f:section>
+
+<f:section name="Number"><f:format.number decimals="0" thousandsSeparator="{f:translate(key: 'format.thousands', extensionName: 'SignalhostServerSideTagging')}">{value}</f:format.number></f:section>
 
 <f:comment>
     The row's action. Connect is not a route: it goes straight to signalhost.io at the top level
     (modules run in a frame signalhost.io refuses). Only the first site that can be connected
-    from here gets the mint button.
+    from here gets the dark button (`mint`); the others get a quiet one.
 </f:comment>
 <f:section name="Action">
     <f:if condition="{site.connected}">
         <f:then>
             <f:if condition="{site.payload}">
-                <a href="{site.payload.dashboard_url}" target="_blank" rel="noopener" class="sh-btn sh-btn-s">
+                <a href="{site.payload.dashboard_url}" target="_blank" rel="noopener" class="sh-btn sh-btn-s sh-btn-sm" aria-describedby="signalhost-name-{site.id}">
                     <f:translate key="action.open" extensionName="SignalhostServerSideTagging" />
-                    <f:render section="Icon" arguments="{name: 'external', size: 14}" />
+                    <f:render section="Icon" arguments="{name: 'external', size: 16}" />
                 </a>
             </f:if>
         </f:then>
@@ -107,17 +327,17 @@
                 <f:then>
                     <f:if condition="{site.here}">
                         <f:then>
-                            <a href="{site.connectUrl}" target="_top" class="sh-btn {f:if(condition: site.mint, then: 'sh-btn-p', else: 'sh-btn-s')}" aria-describedby="signalhost-name-{site.id}"><f:translate key="action.connect" extensionName="SignalhostServerSideTagging" /></a>
-                            <a href="{site.signupUrl}" target="_top" class="sh-btn sh-btn-g" aria-describedby="signalhost-name-{site.id}"><f:translate key="action.signup" extensionName="SignalhostServerSideTagging" /></a>
+                            <f:render section="SignupLink" arguments="{site: site, class: 'sh-link sh-quiet'}" />
+                            <f:render section="ConnectButton" arguments="{site: site, class: '{f:if(condition: site.mint, then: \'sh-btn sh-btn-p sh-btn-sm\', else: \'sh-btn sh-btn-s sh-btn-sm\')}'}" />
                         </f:then>
                         <f:else>
-                            <a href="{site.openThere}" target="_top" class="sh-btn sh-btn-s"><f:translate key="action.openThere" extensionName="SignalhostServerSideTagging" arguments="{0: site.host}" /></a>
+                            <a href="{site.openThere}" target="_top" class="sh-btn sh-btn-s sh-btn-sm" aria-describedby="signalhost-name-{site.id}"><f:translate key="action.openThere" extensionName="SignalhostServerSideTagging" arguments="{0: site.host}" /></a>
                         </f:else>
                     </f:if>
                 </f:then>
                 <f:else>
                     <f:if condition="{site.siteConfigUrl}">
-                        <a href="{site.siteConfigUrl}" class="sh-btn sh-btn-g" aria-describedby="signalhost-name-{site.id}"><f:translate key="action.siteConfig" extensionName="SignalhostServerSideTagging" /></a>
+                        <a href="{site.siteConfigUrl}" class="sh-link" aria-describedby="signalhost-name-{site.id}"><f:translate key="action.siteConfig" extensionName="SignalhostServerSideTagging" /></a>
                     </f:if>
                 </f:else>
             </f:if>
@@ -125,60 +345,112 @@
     </f:if>
 </f:section>
 
-<f:comment>A connected site's facts, its two actions and its notices, beneath its row.</f:comment>
-<f:section name="Detail">
-    <div class="sh-detail">
-        <div class="sh-detail-main">
-            <f:if condition="{site.payload}">
-                <f:then>
-                    <dl class="sh-facts">
-                        <div class="sh-fact">
-                            <dt><f:translate key="fact.container" extensionName="SignalhostServerSideTagging" /></dt>
-                            <dd class="sh-strong">{f:if(condition: site.payload.container_name, then: site.payload.container_name, else: '—')}</dd>
-                        </div>
-                        <div class="sh-fact">
-                            <dt><f:translate key="fact.address" extensionName="SignalhostServerSideTagging" /></dt>
-                            <dd class="sh-mono">{site.payload.host}</dd>
-                        </div>
-                        <div class="sh-fact">
-                            <dt><f:translate key="fact.home" extensionName="SignalhostServerSideTagging" /></dt>
-                            <dd><span class="sh-pill sh-pill--check-{site.check}"><span class="sh-dot" aria-hidden="true"></span><f:translate key="check.{site.check}" extensionName="SignalhostServerSideTagging" /></span></dd>
-                        </div>
-                        <div class="sh-fact">
-                            <dt><f:translate key="fact.lastUpdate" extensionName="SignalhostServerSideTagging" /></dt>
-                            <dd>{f:if(condition: site.lastSync, then: site.lastSync, else: '—')}</dd>
-                        </div>
-                    </dl>
-                </f:then>
-                <f:else><div></div></f:else>
-            </f:if>
-            <div class="sh-detail-actions">
-                <a href="{site.refreshUrl}" class="sh-btn sh-btn-g" aria-describedby="signalhost-name-{site.id}"><f:translate key="action.refresh" extensionName="SignalhostServerSideTagging" /></a>
-                <form method="post" action="{site.disconnectUrl}">
-                    <button
-                        type="submit"
-                        class="sh-btn sh-btn-x t3js-modal-trigger"
-                        aria-describedby="signalhost-name-{site.id}"
-                        data-severity="warning"
-                        data-title="{f:translate(key: 'disconnect.title', extensionName: 'SignalhostServerSideTagging', arguments: {0: site.host})}"
-                        data-content="{f:translate(key: 'disconnect.body', extensionName: 'SignalhostServerSideTagging')}"
-                        data-button-close-text="{f:translate(key: 'action.cancel', extensionName: 'SignalhostServerSideTagging')}"
-                        data-button-ok-text="{f:translate(key: 'action.disconnect', extensionName: 'SignalhostServerSideTagging')}"
-                    ><f:translate key="action.disconnect" extensionName="SignalhostServerSideTagging" /></button>
-                </form>
-            </div>
-        </div>
+<f:comment>The two links that start a connection, each written once (target="_top": see Action).</f:comment>
+<f:section name="ConnectButton">
+    <a href="{site.connectUrl}" target="_top" class="{class}" aria-describedby="signalhost-name-{site.id}"><f:translate key="action.connect" extensionName="SignalhostServerSideTagging" /><f:if condition="{arrow}"><f:render section="Icon" arguments="{name: 'arrow', size: 18}" /></f:if></a>
+</f:section>
 
-        <f:if condition="{site.moved}">
-            <f:render section="Notice" arguments="{type: 'attention', text: '{f:translate(key: \'notice.moved\', extensionName: \'SignalhostServerSideTagging\')}'}" />
-        </f:if>
+<f:section name="SignupLink">
+    <a href="{site.signupUrl}" target="_top" class="{class}" aria-describedby="signalhost-name-{site.id}"><f:translate key="action.signup" extensionName="SignalhostServerSideTagging" /></a>
+</f:section>
+
+<f:comment>One check: a green tick when done, a grey ring when not yet, an amber "!" when something must be done.</f:comment>
+<f:section name="Step">
+    <li class="sh-step sh-step--{step.state}">
+        <span class="sh-step-mark" aria-hidden="true">
+            <f:switch expression="{step.state}">
+                <f:case value="done"><span class="sh-tick"><f:render section="Icon" arguments="{name: 'check', size: 14}" /></span></f:case>
+                <f:case value="problem"><span class="sh-problem">!</span></f:case>
+                <f:defaultCase><span class="sh-todo"></span></f:defaultCase>
+            </f:switch>
+        </span>
+        <div class="sh-step-body">
+            <p class="sh-step-title"><span class="sh-sr"><f:translate key="step.state.{step.state}" extensionName="SignalhostServerSideTagging" /> </span><f:translate key="step.{step.key}" extensionName="SignalhostServerSideTagging" /></p>
+            <f:if condition="{step.detail}">
+                <p class="sh-step-detail">
+                    <f:if condition="{step.key} == 'data'">
+                        <f:then><f:translate key="{step.detail}" extensionName="SignalhostServerSideTagging" arguments="{0: '{f:render(section: \'Number\', arguments: {value: step.arg})}'}" /></f:then>
+                        <f:else><f:translate key="{step.detail}" extensionName="SignalhostServerSideTagging" arguments="{0: step.arg}" /></f:else>
+                    </f:if>
+                </p>
+            </f:if>
+        </div>
+    </li>
+</f:section>
+
+<f:comment>A connected site's facts as label/value lines. In a row (`check`) the home-page check stands in for the account, which is the same for every site, and there is no checklist.</f:comment>
+<f:section name="Facts">
+    <dl class="sh-rows sh-facts">
         <f:if condition="{site.payload}">
-            <f:if condition="!{site.payload.ready}">
-                <f:render section="Notice" arguments="{type: 'info', text: '{f:translate(key: \'notice.provisioning\', extensionName: \'SignalhostServerSideTagging\')}'}" />
+            <f:if condition="{site.payload.container_name}">
+                <div class="sh-fact">
+                    <dt><f:translate key="fact.container" extensionName="SignalhostServerSideTagging" /></dt>
+                    <dd>{site.payload.container_name}</dd>
+                </div>
             </f:if>
-            <f:if condition="{site.payload.adopted} && {site.payload.gtm_public_id}">
-                <f:render section="Notice" arguments="{type: 'attention', text: '{f:translate(key: \'notice.adopted\', extensionName: \'SignalhostServerSideTagging\')}', arg: site.payload.gtm_public_id}" />
+            <div class="sh-fact">
+                <dt><f:translate key="fact.address" extensionName="SignalhostServerSideTagging" /></dt>
+                <dd><span class="sh-mono">{site.payload.host}</span></dd>
+            </div>
+            <f:if condition="!{check} && {site.payload.email_hint}">
+                <div class="sh-fact">
+                    <dt><f:translate key="fact.account" extensionName="SignalhostServerSideTagging" /></dt>
+                    <dd>{site.payload.email_hint}</dd>
+                </div>
             </f:if>
+        </f:if>
+        <f:if condition="{check}">
+            <div class="sh-fact">
+                <dt><f:translate key="fact.home" extensionName="SignalhostServerSideTagging" /></dt>
+                <dd><f:render section="Pill" arguments="{tone: 'check-{site.check}', label: '{f:translate(key: \'check.{site.check}\', extensionName: \'SignalhostServerSideTagging\')}'}" /></dd>
+            </div>
+        </f:if>
+        <div class="sh-fact">
+            <dt><f:translate key="fact.lastUpdate" extensionName="SignalhostServerSideTagging" /></dt>
+            <dd>{f:if(condition: site.lastSync, then: site.lastSync, else: '—')}</dd>
+        </div>
+    </dl>
+</f:section>
+
+<f:comment>Disconnect, confirmed in TYPO3's own modal.</f:comment>
+<f:section name="Disconnect">
+    <form method="post" action="{site.disconnectUrl}" class="sh-inline-form">
+        <button
+            type="submit"
+            class="sh-link sh-link--danger t3js-modal-trigger"
+            aria-describedby="signalhost-name-{site.id}"
+            data-severity="warning"
+            data-title="{f:translate(key: 'disconnect.title', extensionName: 'SignalhostServerSideTagging', arguments: {0: site.host})}"
+            data-content="{f:translate(key: 'disconnect.body', extensionName: 'SignalhostServerSideTagging')}"
+            data-button-close-text="{f:translate(key: 'action.cancel', extensionName: 'SignalhostServerSideTagging')}"
+            data-button-ok-text="{f:translate(key: 'action.disconnect', extensionName: 'SignalhostServerSideTagging')}"
+        ><f:translate key="action.disconnect" extensionName="SignalhostServerSideTagging" /></button>
+    </form>
+</f:section>
+
+<f:comment>
+    A connected site's notices. That the container is being set up is said by the checklist (one
+    site) or the row's summary (several); what the home-page check found is a step of the checklist
+    with one site (`one`), and a notice here only in a row.
+</f:comment>
+<f:section name="Notices">
+    <f:if condition="{site.moved}">
+        <f:render section="Notice" arguments="{type: 'attention', text: '{f:translate(key: \'notice.moved\', extensionName: \'SignalhostServerSideTagging\')}'}" />
+    </f:if>
+    <f:if condition="{site.lastError}">
+        <f:render section="Notice" arguments="{type: 'danger', text: '{f:translate(key: \'notice.error\', extensionName: \'SignalhostServerSideTagging\')}', arg: site.lastError}" />
+    </f:if>
+    <f:if condition="{site.payload}">
+        <f:if condition="{site.payload.adopted} && {site.payload.gtm_public_id}">
+            <f:render section="Notice" arguments="{type: 'attention', text: '{f:translate(key: \'notice.adopted\', extensionName: \'SignalhostServerSideTagging\')}', arg: site.payload.gtm_public_id}" />
+        </f:if>
+        <f:if condition="{site.payload.over_quota}">
+            <f:render section="Notice" arguments="{type: 'attention', text: '{f:translate(key: \'notice.overQuota\', extensionName: \'SignalhostServerSideTagging\')}'}" />
+        </f:if>
+        <f:if condition="{site.payload.domain} && {site.payload.domain_status} != 'active' && {site.payload.domain_status} != 'none'">
+            <f:render section="Notice" arguments="{type: 'info', text: '{f:translate(key: \'notice.domain\', extensionName: \'SignalhostServerSideTagging\')}', arg: site.payload.domain}" />
+        </f:if>
+        <f:if condition="!{one}">
             <f:if condition="{site.check} == 'stale'">
                 <f:render section="Notice" arguments="{type: 'attention', text: '{f:translate(key: \'notice.stale\', extensionName: \'SignalhostServerSideTagging\')}'}" />
             </f:if>
@@ -186,40 +458,52 @@
                 <f:render section="Notice" arguments="{type: 'attention', text: '{f:translate(key: \'notice.duplicate\', extensionName: \'SignalhostServerSideTagging\')}'}" />
             </f:if>
         </f:if>
-        <f:if condition="{site.lastError}">
-            <f:render section="Notice" arguments="{type: 'danger', text: '{f:translate(key: \'notice.error\', extensionName: \'SignalhostServerSideTagging\')}', arg: site.lastError}" />
-        </f:if>
-    </div>
+    </f:if>
 </f:section>
 
 <f:comment>
-    A kit notice: the first sentence (what happened) in bold, the rest (what it means) muted, at
-    most one action. `text` is the label as translated, with its %s still in it; `arg` fills it
-    after the split, so an argument's own full stops cannot move the split.
+    A notice: the first sentence (what happened) in 600, the rest (what it means) after it. `text` is
+    the label as translated, with its %s still in it; `arg` fills it after the split, so an
+    argument's own full stops cannot move the split.
 </f:comment>
 <f:section name="Notice">
     <f:variable name="parts" value="{f:split(value: text, separator: '. ', limit: 2)}" />
     <div class="sh-note sh-note--{type}" role="{f:if(condition: '{type} == \'info\'', then: 'status', else: 'alert')}">
         <f:switch expression="{type}">
-            <f:case value="attention"><f:render section="Icon" arguments="{name: 'warning', size: 18, class: 'sh-note-icon'}" /></f:case>
-            <f:case value="danger"><f:render section="Icon" arguments="{name: 'danger', size: 18, class: 'sh-note-icon'}" /></f:case>
-            <f:defaultCase><f:render section="Icon" arguments="{name: 'info', size: 18, class: 'sh-note-icon'}" /></f:defaultCase>
+            <f:case value="attention"><f:render section="Icon" arguments="{name: 'warning', size: 22, class: 'sh-note-icon'}" /></f:case>
+            <f:case value="danger"><f:render section="Icon" arguments="{name: 'danger', size: 22, class: 'sh-note-icon'}" /></f:case>
+            <f:defaultCase><f:render section="Icon" arguments="{name: 'info', size: 22, class: 'sh-note-icon'}" /></f:defaultCase>
         </f:switch>
         <p class="sh-note-text">
             <f:if condition="{parts.1}">
-                <f:then><strong>{f:format.printf(value: parts.0, arguments: {0: arg})}.</strong> <span class="sh-muted">{f:format.printf(value: parts.1, arguments: {0: arg})}</span></f:then>
+                <f:then><strong>{f:format.printf(value: parts.0, arguments: {0: arg})}.</strong> {f:format.printf(value: parts.1, arguments: {0: arg})}</f:then>
                 <f:else><strong>{f:format.printf(value: parts.0, arguments: {0: arg})}</strong></f:else>
             </f:if>
         </p>
-        <f:if condition="{actionUrl}">
-            <a href="{actionUrl}" class="sh-btn sh-btn-s sh-note-action">{actionLabel}</a>
-        </f:if>
     </div>
+</f:section>
+
+<f:comment>The status word beside the name on the field: a dot and a word, no badge.</f:comment>
+<f:section name="State">
+    <span class="sh-state sh-state--{status}"><i aria-hidden="true"></i><f:translate key="pill.{status}" extensionName="SignalhostServerSideTagging" /></span>
+</f:section>
+
+<f:comment>A state in words with a dot, on white (a site's status in its row, the home-page check).</f:comment>
+<f:section name="Pill">
+    <span class="sh-pill sh-pill--{tone}"><i aria-hidden="true"></i>{label}</span>
+</f:section>
+
+<f:comment>The white mascot on the light field, its own mint on the dark one (TYPO3's colour scheme).</f:comment>
+<f:section name="Mascot">
+    <img class="sh-mascot sh-mascot--light" src="{f:uri.resource(path: 'EXT:signalhost_server_side_tagging/Resources/Public/Images/mascot-field.png')}" alt="" width="320" height="320">
+    <img class="sh-mascot sh-mascot--dark" src="{f:uri.resource(path: 'EXT:signalhost_server_side_tagging/Resources/Public/Images/mascot-field-dark.png')}" alt="" width="320" height="320">
 </f:section>
 
 <f:section name="Icon">
     <f:switch expression="{name}">
+        <f:case value="arrow"><svg class="{class}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></f:case>
         <f:case value="external"><svg class="{class}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></f:case>
+        <f:case value="check"><svg class="{class}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></f:case>
         <f:case value="warning"><svg class="{class}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></f:case>
         <f:case value="danger"><svg class="{class}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></f:case>
         <f:defaultCase><svg class="{class}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></f:defaultCase>

@@ -98,7 +98,7 @@ final class DashboardController
             }
             $sites[] = $this->card($site, $request);
         }
-        // One mint button per screen: the first site that can be connected from here.
+        // One dark button per screen: the first site that can be connected from here.
         foreach ($sites as $index => $card) {
             if ($card['connectUrl'] !== null) {
                 $sites[$index]['mint'] = true;
@@ -228,6 +228,7 @@ final class DashboardController
         $connect = $here && !$connected && $siteUrl !== null ? $this->connectUrl($site, $siteUrl) : null;
         $moved = !$this->store->isConnectedSite($id, $siteUrl, $entry);
         $check = in_array($state, ['found', 'missing', 'stale', 'duplicate', 'blocked'], true) ? $state : 'unknown';
+        $status = self::status($connected, $siteUrl, $payload, $moved, $check);
 
         return [
             'id' => $id,
@@ -240,7 +241,8 @@ final class DashboardController
             'moved' => $moved,
             'payload' => $payload,
             'check' => $check,
-            'status' => self::status($connected, $siteUrl, $payload, $moved, $check),
+            'status' => $status,
+            'checks' => $connected ? self::checks($payload, $check, $status) : null,
             'mint' => false,
             'siteConfigUrl' => $siteUrl === null ? $this->siteConfigUrl($id) : null,
             'lastSync' => $lastSync > 0 ? date('Y-m-d H:i', $lastSync) : '',
@@ -272,6 +274,45 @@ final class DashboardController
         }
         $adopted = !empty($payload['adopted']) && !empty($payload['gtm_public_id']);
         return $adopted || in_array($check, ['missing', 'stale', 'duplicate'], true) ? 'attention' : 'live';
+    }
+
+    /**
+     * A connected site's checklist, from what its row already knows: connected,
+     * the code on the home page, data arriving. Each step is done, waiting or
+     * a problem, with the label key of its one-line detail; the heading is
+     * "Checks" once all are done, else the state in words.
+     *
+     * @param array<string, mixed>|null $payload
+     * @return array{steps: list<array{key: string, state: string, detail: string, arg: string|int}>, done: int, total: int, heading: string}
+     */
+    private static function checks(?array $payload, string $check, string $status): array
+    {
+        $ready = $payload !== null && !empty($payload['ready']);
+        $hits = (int)($payload['hits_7d'] ?? 0);
+        $email = (string)($payload['email_hint'] ?? '');
+        if (!$ready) {
+            $onSite = ['waiting', 'step.onSite.setup'];
+        } elseif ($check === 'found') {
+            $onSite = ['done', 'checkDetail.found'];
+        } elseif ($check === 'blocked' || $check === 'unknown') {
+            $onSite = ['waiting', 'checkDetail.' . $check];
+        } else {
+            $onSite = ['problem', 'checkDetail.' . $check];
+        }
+        $steps = [
+            ['key' => 'connected', 'state' => 'done', 'detail' => $email !== '' ? 'step.connected.as' : '', 'arg' => $email],
+            ['key' => 'onSite', 'state' => $onSite[0], 'detail' => $onSite[1], 'arg' => ''],
+            ['key' => 'data', 'state' => $hits > 0 ? 'done' : 'waiting', 'detail' => $hits > 0 ? 'step.data.yes' : 'step.data.no', 'arg' => $hits],
+        ];
+        $done = count(array_filter($steps, static fn(array $step): bool => $step['state'] === 'done'));
+        $heading = match (true) {
+            $done === count($steps) => 'checks.title',
+            $status === 'paused' => 'checks.paused',
+            $status === 'setup' => 'checks.setup',
+            $status === 'attention' || $onSite[0] === 'problem' => 'checks.attention',
+            default => 'checks.waiting',
+        };
+        return ['steps' => $steps, 'done' => $done, 'total' => count($steps), 'heading' => $heading];
     }
 
     /**

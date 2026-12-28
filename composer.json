@@ -1,7 +1,7 @@
 {
     "name": "signalhost/server-side-tagging",
     "type": "typo3-cms-extension",
-    "description": "SignalHost Server-Side Tagging for Google Tag Manager - Server-side Google Tag Manager (sGTM) hosting for TYPO3: connect a site once, and the tracking loader is on every page, past ad blockers, kept up to date.",
+    "description": "SignalHost Server-Side Tagging for Google Tag Manager - Managed server-side Google Tag Manager (sGTM) hosting in Germany for TYPO3. Connect your Google account without editing templates.",
     "keywords": [
         "TYPO3",
         "TYPO3 CMS",

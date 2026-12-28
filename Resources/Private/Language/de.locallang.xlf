@@ -8,8 +8,8 @@
 				<target state="translated">SignalHost Server-Side Tagging</target>
 			</trans-unit>
 			<trans-unit id="intro.text" resname="intro.text">
-				<source>Send your sites' page views and conversions to your own tagging server first, and from there to Google Analytics 4, Google Ads, Meta and TikTok. Every request leaves your site in a form ad blockers do not recognise, and there is no code to paste.</source>
-				<target state="translated">Schicke Seitenaufrufe und Conversions deiner Websites zuerst an deinen eigenen Tagging-Server und von dort an Google Analytics 4, Google Ads, Meta und TikTok. Jede Anfrage verlässt deine Website in einer Form, die Werbeblocker nicht erkennen, und du musst keinen Code einfügen.</target>
+				<source>Send your sites' page views and conversions to your own tagging server first, and from there to Google Analytics 4, Google Ads, Meta and TikTok. There is no code to paste. Blocking can still occur.</source>
+				<target state="translated">Schicke Seitenaufrufe und Conversions deiner Websites zuerst an deinen eigenen Tagging-Server und von dort an Google Analytics 4, Google Ads, Meta und TikTok. Du musst keinen Code einfügen. Anfragen können weiterhin blockiert werden.</target>
 			</trans-unit>
 			<trans-unit id="intro.title" resname="intro.title">
 				<source>Connect this site</source>
@@ -36,8 +36,8 @@
 				<target state="translated">Kostenloses Konto anlegen</target>
 			</trans-unit>
 			<trans-unit id="action.open" resname="action.open">
-				<source>Open statistics &amp; settings</source>
-				<target state="translated">Statistiken &amp; Einstellungen öffnen</target>
+				<source>Open statistics in SignalHost</source>
+				<target state="translated">Statistiken in SignalHost öffnen</target>
 			</trans-unit>
 			<trans-unit id="action.refresh" resname="action.refresh">
 				<source>Check again</source>
@@ -84,12 +84,12 @@
 				<target state="translated">Container</target>
 			</trans-unit>
 			<trans-unit id="fact.address" resname="fact.address">
-				<source>Tagging address</source>
-				<target state="translated">Tagging-Adresse</target>
+				<source>Loads from</source>
+				<target state="translated">Lädt von</target>
 			</trans-unit>
 			<trans-unit id="fact.account" resname="fact.account">
-				<source>SignalHost account</source>
-				<target state="translated">SignalHost-Konto</target>
+				<source>Account</source>
+				<target state="translated">Konto</target>
 			</trans-unit>
 			<trans-unit id="fact.home" resname="fact.home">
 				<source>On your home page</source>
@@ -232,8 +232,8 @@
 				<target state="translated">Noch keine Adresse</target>
 			</trans-unit>
 			<trans-unit id="summary.hits" resname="summary.hits">
-				<source>requests · last 7 days</source>
-				<target state="translated">Anfragen · letzte 7 Tage</target>
+				<source>page views · last 7 days</source>
+				<target state="translated">Seitenaufrufe · letzte 7 Tage</target>
 			</trans-unit>
 			<trans-unit id="summary.paused" resname="summary.paused">
 				<source>Nothing is sent from this address.</source>
@@ -254,6 +254,214 @@
 			<trans-unit id="format.thousands" resname="format.thousands">
 				<source>,</source>
 				<target state="translated">.</target>
+			</trans-unit>
+			<trans-unit id="intro.headline" resname="intro.headline">
+				<source>Server-side tracking for TYPO3</source>
+				<target state="translated">Serverseitiges Tracking für TYPO3</target>
+			</trans-unit>
+			<trans-unit id="intro.lead" resname="intro.lead">
+				<source>Connect once. SignalHost adds the code to every page, keeps it current and follows your cookie banner. No tags to build.</source>
+				<target state="translated">Einmal verbinden. SignalHost fügt den Code in jede Seite ein, hält ihn aktuell und folgt deinem Cookie-Banner. Du musst keine Tags bauen.</target>
+			</trans-unit>
+			<trans-unit id="intro.fine" resname="intro.fine">
+				<source>Opens %s, where you sign in and approve the connection.</source>
+				<target state="translated">Öffnet %s, wo du dich anmeldest und die Verbindung bestätigst.</target>
+			</trans-unit>
+			<trans-unit id="offer.free" resname="offer.free">
+				<source>Free plan available</source>
+				<target state="translated">Kostenloser Tarif verfügbar</target>
+			</trans-unit>
+			<trans-unit id="context.container" resname="context.container">
+				<source>Container</source>
+				<target state="translated">Container</target>
+			</trans-unit>
+			<trans-unit id="context.loadsFrom" resname="context.loadsFrom">
+				<source>loads from</source>
+				<target state="translated">lädt von</target>
+			</trans-unit>
+			<trans-unit id="header.sites" resname="header.sites">
+				<source>%s sites</source>
+				<target state="translated">%s Websites</target>
+			</trans-unit>
+			<trans-unit id="sites.title" resname="sites.title">
+				<source>Sites</source>
+				<target state="translated">Websites</target>
+			</trans-unit>
+			<trans-unit id="checks.title" resname="checks.title">
+				<source>Checks</source>
+				<target state="translated">Prüfungen</target>
+			</trans-unit>
+			<trans-unit id="checks.paused" resname="checks.paused">
+				<source>Tracking is paused on this copy</source>
+				<target state="translated">Tracking ist auf dieser Kopie pausiert</target>
+			</trans-unit>
+			<trans-unit id="checks.setup" resname="checks.setup">
+				<source>Your container is being set up</source>
+				<target state="translated">Dein Container wird eingerichtet</target>
+			</trans-unit>
+			<trans-unit id="checks.attention" resname="checks.attention">
+				<source>Tracking needs attention</source>
+				<target state="translated">Das Tracking braucht deine Aufmerksamkeit</target>
+			</trans-unit>
+			<trans-unit id="checks.waiting" resname="checks.waiting">
+				<source>Waiting for the first visit</source>
+				<target state="translated">Warten auf den ersten Besuch</target>
+			</trans-unit>
+			<trans-unit id="checks.done" resname="checks.done">
+				<source>%1$s of %2$s done</source>
+				<target state="translated">%1$s von %2$s erledigt</target>
+			</trans-unit>
+			<trans-unit id="checks.show" resname="checks.show">
+				<source>Show</source>
+				<target state="translated">Anzeigen</target>
+			</trans-unit>
+			<trans-unit id="checks.hide" resname="checks.hide">
+				<source>Hide</source>
+				<target state="translated">Ausblenden</target>
+			</trans-unit>
+			<trans-unit id="step.state.done" resname="step.state.done">
+				<source>Done:</source>
+				<target state="translated">Erledigt:</target>
+			</trans-unit>
+			<trans-unit id="step.state.waiting" resname="step.state.waiting">
+				<source>Not yet:</source>
+				<target state="translated">Noch nicht:</target>
+			</trans-unit>
+			<trans-unit id="step.state.problem" resname="step.state.problem">
+				<source>Needs action:</source>
+				<target state="translated">Zu tun:</target>
+			</trans-unit>
+			<trans-unit id="step.connected" resname="step.connected">
+				<source>Connected to SignalHost</source>
+				<target state="translated">Mit SignalHost verbunden</target>
+			</trans-unit>
+			<trans-unit id="step.connected.as" resname="step.connected.as">
+				<source>As %s</source>
+				<target state="translated">Als %s</target>
+			</trans-unit>
+			<trans-unit id="step.onSite" resname="step.onSite">
+				<source>Tracking code on your site</source>
+				<target state="translated">Tracking-Code auf deiner Website</target>
+			</trans-unit>
+			<trans-unit id="step.onSite.setup" resname="step.onSite.setup">
+				<source>Your container is still being set up. The code appears on your pages by itself as soon as it is ready.</source>
+				<target state="translated">Dein Container wird noch eingerichtet. Der Code erscheint von selbst auf deinen Seiten, sobald er fertig ist.</target>
+			</trans-unit>
+			<trans-unit id="step.data" resname="step.data">
+				<source>Data arriving</source>
+				<target state="translated">Daten kommen an</target>
+			</trans-unit>
+			<trans-unit id="step.data.yes" resname="step.data.yes">
+				<source>%s page views from this site in the last 7 days.</source>
+				<target state="translated">%s Seitenaufrufe von dieser Website in den letzten 7 Tagen.</target>
+			</trans-unit>
+			<trans-unit id="step.data.no" resname="step.data.no">
+				<source>Waiting for the first page view to reach your container.</source>
+				<target state="translated">Warten auf den ersten Seitenaufruf in deinem Container.</target>
+			</trans-unit>
+			<trans-unit id="checkDetail.found" resname="checkDetail.found">
+				<source>Found on your home page.</source>
+				<target state="translated">Auf deiner Startseite gefunden.</target>
+			</trans-unit>
+			<trans-unit id="checkDetail.missing" resname="checkDetail.missing">
+				<source>Not found on your home page. A page cache or another extension may be removing it: clear the caches and check again.</source>
+				<target state="translated">Auf deiner Startseite nicht gefunden. Vielleicht entfernt ihn ein Seiten-Cache oder eine andere Extension: Leere die Caches und prüfe erneut.</target>
+			</trans-unit>
+			<trans-unit id="checkDetail.stale" resname="checkDetail.stale">
+				<source>An older copy of the code is on your home page. Remove the one pasted into a template, TypoScript or another extension.</source>
+				<target state="translated">Auf deiner Startseite steht eine ältere Kopie des Codes. Entferne die, die in ein Template, TypoScript oder eine andere Extension eingefügt wurde.</target>
+			</trans-unit>
+			<trans-unit id="checkDetail.duplicate" resname="checkDetail.duplicate">
+				<source>The code is on your home page twice, which counts every visit twice. Remove the copy pasted into a template, TypoScript or another extension.</source>
+				<target state="translated">Der Code steht zweimal auf deiner Startseite, so zählt jeder Besuch doppelt. Entferne die Kopie, die in ein Template, TypoScript oder eine andere Extension eingefügt wurde.</target>
+			</trans-unit>
+			<trans-unit id="checkDetail.blocked" resname="checkDetail.blocked">
+				<source>Your home page could not be opened from this server (password protection, maintenance mode or a firewall). Open your site in a browser to check it there.</source>
+				<target state="translated">Deine Startseite ließ sich von diesem Server aus nicht öffnen (Passwortschutz, Wartungsmodus oder eine Firewall). Öffne deine Website im Browser, um sie dort zu prüfen.</target>
+			</trans-unit>
+			<trans-unit id="checkDetail.unknown" resname="checkDetail.unknown">
+				<source>Not checked yet.</source>
+				<target state="translated">Noch nicht geprüft.</target>
+			</trans-unit>
+			<trans-unit id="views.title" resname="views.title">
+				<source>Page views</source>
+				<target state="translated">Seitenaufrufe</target>
+			</trans-unit>
+			<trans-unit id="views.note" resname="views.note">
+				<source>From this site in the last 7 days, counted by SignalHost.</source>
+				<target state="translated">Von dieser Website in den letzten 7 Tagen, gezählt von SignalHost.</target>
+			</trans-unit>
+			<trans-unit id="connection.title" resname="connection.title">
+				<source>Connection</source>
+				<target state="translated">Verbindung</target>
+			</trans-unit>
+			<trans-unit id="how.title" resname="how.title">
+				<source>How it works</source>
+				<target state="translated">So funktioniert es</target>
+			</trans-unit>
+			<trans-unit id="how.time" resname="how.time">
+				<source>About a minute</source>
+				<target state="translated">Etwa eine Minute</target>
+			</trans-unit>
+			<trans-unit id="how.1.title" resname="how.1.title">
+				<source>Connect</source>
+				<target state="translated">Verbinden</target>
+			</trans-unit>
+			<trans-unit id="how.1.text" resname="how.1.text">
+				<source>Approve on signalhost.io. New? Create your account on the way.</source>
+				<target state="translated">Auf signalhost.io bestätigen. Neu? Leg dein Konto unterwegs an.</target>
+			</trans-unit>
+			<trans-unit id="how.2.title" resname="how.2.title">
+				<source>Pick a container</source>
+				<target state="translated">Container wählen</target>
+			</trans-unit>
+			<trans-unit id="how.2.text" resname="how.2.text">
+				<source>Use one you have, or create one for this site in a few steps.</source>
+				<target state="translated">Nimm einen vorhandenen oder leg in wenigen Schritten einen für diese Website an.</target>
+			</trans-unit>
+			<trans-unit id="how.3.title" resname="how.3.title">
+				<source>Done</source>
+				<target state="translated">Fertig</target>
+			</trans-unit>
+			<trans-unit id="how.3.text" resname="how.3.text">
+				<source>The code is on every page, and your events start arriving.</source>
+				<target state="translated">Der Code steht auf jeder Seite, und deine Events kommen an.</target>
+			</trans-unit>
+			<trans-unit id="get.title" resname="get.title">
+				<source>What you get</source>
+				<target state="translated">Was du bekommst</target>
+			</trans-unit>
+			<trans-unit id="get.1.title" resname="get.1.title">
+				<source>Fewer lost visits</source>
+				<target state="translated">Weniger verlorene Besuche</target>
+			</trans-unit>
+			<trans-unit id="get.1.text" resname="get.1.text">
+				<source>Tracking loads from your own address. Browser settings and ad blockers can still limit measurement.</source>
+				<target state="translated">Das Tracking lädt von deiner eigenen Adresse. Browsereinstellungen und Werbeblocker können die Messung weiterhin einschränken.</target>
+			</trans-unit>
+			<trans-unit id="get.2.title" resname="get.2.title">
+				<source>Always up to date</source>
+				<target state="translated">Immer aktuell</target>
+			</trans-unit>
+			<trans-unit id="get.2.text" resname="get.2.text">
+				<source>The code is added to every page and kept current, including when your own domain goes live.</source>
+				<target state="translated">Der Code wird in jede Seite eingefügt und aktuell gehalten, auch wenn deine eigene Domain live geht.</target>
+			</trans-unit>
+			<trans-unit id="get.3.title" resname="get.3.title">
+				<source>One connection per site</source>
+				<target state="translated">Eine Verbindung pro Website</target>
+			</trans-unit>
+			<trans-unit id="get.3.text" resname="get.3.text">
+				<source>Every site in this installation gets its own container and is connected or disconnected on its own.</source>
+				<target state="translated">Jede Website dieser Installation bekommt ihren eigenen Container und wird einzeln verbunden oder getrennt.</target>
+			</trans-unit>
+			<trans-unit id="notice.overQuota" resname="notice.overQuota">
+				<source>This container has used its monthly allowance. SignalHost is not forwarding new data. Upgrade or wait for next month in SignalHost.</source>
+				<target state="translated">Dieser Container hat sein Monatskontingent verbraucht. SignalHost leitet keine neuen Daten weiter. Wechsle in SignalHost den Tarif oder warte auf den nächsten Monat.</target>
+			</trans-unit>
+			<trans-unit id="notice.domain" resname="notice.domain">
+				<source>Your own domain %s is being set up in SignalHost. The extension switches to it by itself when it goes live. Nothing to do.</source>
+				<target state="translated">Deine eigene Domain %s wird in SignalHost eingerichtet. Die Extension wechselt von selbst zu ihr, sobald sie live ist. Du musst nichts tun.</target>
 			</trans-unit>
 		</body>
 	</file>

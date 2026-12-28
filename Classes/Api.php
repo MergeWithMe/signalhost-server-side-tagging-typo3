@@ -21,7 +21,7 @@ final class Api
     /**
      * The extension's version, sent with every request.
      */
-    public const VERSION = '1.1.0';
+    public const VERSION = '1.2.0';
 
     public function __construct(private readonly RequestFactory $requestFactory) {}
 

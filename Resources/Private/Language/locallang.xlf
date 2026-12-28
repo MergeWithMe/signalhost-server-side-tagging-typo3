@@ -7,7 +7,7 @@
 				<source>SignalHost Server-Side Tagging</source>
 			</trans-unit>
 			<trans-unit id="intro.text" resname="intro.text">
-				<source>Send your sites' page views and conversions to your own tagging server first, and from there to Google Analytics 4, Google Ads, Meta and TikTok. Every request leaves your site in a form ad blockers do not recognise, and there is no code to paste.</source>
+				<source>Send your sites' page views and conversions to your own tagging server first, and from there to Google Analytics 4, Google Ads, Meta and TikTok. There is no code to paste. Blocking can still occur.</source>
 			</trans-unit>
 			<trans-unit id="intro.title" resname="intro.title">
 				<source>Connect this site</source>
@@ -28,7 +28,7 @@
 				<source>Create a free account</source>
 			</trans-unit>
 			<trans-unit id="action.open" resname="action.open">
-				<source>Open statistics &amp; settings</source>
+				<source>Open statistics in SignalHost</source>
 			</trans-unit>
 			<trans-unit id="action.refresh" resname="action.refresh">
 				<source>Check again</source>
@@ -64,10 +64,10 @@
 				<source>Container</source>
 			</trans-unit>
 			<trans-unit id="fact.address" resname="fact.address">
-				<source>Tagging address</source>
+				<source>Loads from</source>
 			</trans-unit>
 			<trans-unit id="fact.account" resname="fact.account">
-				<source>SignalHost account</source>
+				<source>Account</source>
 			</trans-unit>
 			<trans-unit id="fact.home" resname="fact.home">
 				<source>On your home page</source>
@@ -175,7 +175,7 @@
 				<source>No address yet</source>
 			</trans-unit>
 			<trans-unit id="summary.hits" resname="summary.hits">
-				<source>requests · last 7 days</source>
+				<source>page views · last 7 days</source>
 			</trans-unit>
 			<trans-unit id="summary.paused" resname="summary.paused">
 				<source>Nothing is sent from this address.</source>
@@ -191,6 +191,162 @@
 			</trans-unit>
 			<trans-unit id="format.thousands" resname="format.thousands">
 				<source>,</source>
+			</trans-unit>
+			<trans-unit id="intro.headline" resname="intro.headline">
+				<source>Server-side tracking for TYPO3</source>
+			</trans-unit>
+			<trans-unit id="intro.lead" resname="intro.lead">
+				<source>Connect once. SignalHost adds the code to every page, keeps it current and follows your cookie banner. No tags to build.</source>
+			</trans-unit>
+			<trans-unit id="intro.fine" resname="intro.fine">
+				<source>Opens %s, where you sign in and approve the connection.</source>
+			</trans-unit>
+			<trans-unit id="offer.free" resname="offer.free">
+				<source>Free plan available</source>
+			</trans-unit>
+			<trans-unit id="context.container" resname="context.container">
+				<source>Container</source>
+			</trans-unit>
+			<trans-unit id="context.loadsFrom" resname="context.loadsFrom">
+				<source>loads from</source>
+			</trans-unit>
+			<trans-unit id="header.sites" resname="header.sites">
+				<source>%s sites</source>
+			</trans-unit>
+			<trans-unit id="sites.title" resname="sites.title">
+				<source>Sites</source>
+			</trans-unit>
+			<trans-unit id="checks.title" resname="checks.title">
+				<source>Checks</source>
+			</trans-unit>
+			<trans-unit id="checks.paused" resname="checks.paused">
+				<source>Tracking is paused on this copy</source>
+			</trans-unit>
+			<trans-unit id="checks.setup" resname="checks.setup">
+				<source>Your container is being set up</source>
+			</trans-unit>
+			<trans-unit id="checks.attention" resname="checks.attention">
+				<source>Tracking needs attention</source>
+			</trans-unit>
+			<trans-unit id="checks.waiting" resname="checks.waiting">
+				<source>Waiting for the first visit</source>
+			</trans-unit>
+			<trans-unit id="checks.done" resname="checks.done">
+				<source>%1$s of %2$s done</source>
+			</trans-unit>
+			<trans-unit id="checks.show" resname="checks.show">
+				<source>Show</source>
+			</trans-unit>
+			<trans-unit id="checks.hide" resname="checks.hide">
+				<source>Hide</source>
+			</trans-unit>
+			<trans-unit id="step.state.done" resname="step.state.done">
+				<source>Done:</source>
+			</trans-unit>
+			<trans-unit id="step.state.waiting" resname="step.state.waiting">
+				<source>Not yet:</source>
+			</trans-unit>
+			<trans-unit id="step.state.problem" resname="step.state.problem">
+				<source>Needs action:</source>
+			</trans-unit>
+			<trans-unit id="step.connected" resname="step.connected">
+				<source>Connected to SignalHost</source>
+			</trans-unit>
+			<trans-unit id="step.connected.as" resname="step.connected.as">
+				<source>As %s</source>
+			</trans-unit>
+			<trans-unit id="step.onSite" resname="step.onSite">
+				<source>Tracking code on your site</source>
+			</trans-unit>
+			<trans-unit id="step.onSite.setup" resname="step.onSite.setup">
+				<source>Your container is still being set up. The code appears on your pages by itself as soon as it is ready.</source>
+			</trans-unit>
+			<trans-unit id="step.data" resname="step.data">
+				<source>Data arriving</source>
+			</trans-unit>
+			<trans-unit id="step.data.yes" resname="step.data.yes">
+				<source>%s page views from this site in the last 7 days.</source>
+			</trans-unit>
+			<trans-unit id="step.data.no" resname="step.data.no">
+				<source>Waiting for the first page view to reach your container.</source>
+			</trans-unit>
+			<trans-unit id="checkDetail.found" resname="checkDetail.found">
+				<source>Found on your home page.</source>
+			</trans-unit>
+			<trans-unit id="checkDetail.missing" resname="checkDetail.missing">
+				<source>Not found on your home page. A page cache or another extension may be removing it: clear the caches and check again.</source>
+			</trans-unit>
+			<trans-unit id="checkDetail.stale" resname="checkDetail.stale">
+				<source>An older copy of the code is on your home page. Remove the one pasted into a template, TypoScript or another extension.</source>
+			</trans-unit>
+			<trans-unit id="checkDetail.duplicate" resname="checkDetail.duplicate">
+				<source>The code is on your home page twice, which counts every visit twice. Remove the copy pasted into a template, TypoScript or another extension.</source>
+			</trans-unit>
+			<trans-unit id="checkDetail.blocked" resname="checkDetail.blocked">
+				<source>Your home page could not be opened from this server (password protection, maintenance mode or a firewall). Open your site in a browser to check it there.</source>
+			</trans-unit>
+			<trans-unit id="checkDetail.unknown" resname="checkDetail.unknown">
+				<source>Not checked yet.</source>
+			</trans-unit>
+			<trans-unit id="views.title" resname="views.title">
+				<source>Page views</source>
+			</trans-unit>
+			<trans-unit id="views.note" resname="views.note">
+				<source>From this site in the last 7 days, counted by SignalHost.</source>
+			</trans-unit>
+			<trans-unit id="connection.title" resname="connection.title">
+				<source>Connection</source>
+			</trans-unit>
+			<trans-unit id="how.title" resname="how.title">
+				<source>How it works</source>
+			</trans-unit>
+			<trans-unit id="how.time" resname="how.time">
+				<source>About a minute</source>
+			</trans-unit>
+			<trans-unit id="how.1.title" resname="how.1.title">
+				<source>Connect</source>
+			</trans-unit>
+			<trans-unit id="how.1.text" resname="how.1.text">
+				<source>Approve on signalhost.io. New? Create your account on the way.</source>
+			</trans-unit>
+			<trans-unit id="how.2.title" resname="how.2.title">
+				<source>Pick a container</source>
+			</trans-unit>
+			<trans-unit id="how.2.text" resname="how.2.text">
+				<source>Use one you have, or create one for this site in a few steps.</source>
+			</trans-unit>
+			<trans-unit id="how.3.title" resname="how.3.title">
+				<source>Done</source>
+			</trans-unit>
+			<trans-unit id="how.3.text" resname="how.3.text">
+				<source>The code is on every page, and your events start arriving.</source>
+			</trans-unit>
+			<trans-unit id="get.title" resname="get.title">
+				<source>What you get</source>
+			</trans-unit>
+			<trans-unit id="get.1.title" resname="get.1.title">
+				<source>Fewer lost visits</source>
+			</trans-unit>
+			<trans-unit id="get.1.text" resname="get.1.text">
+				<source>Tracking loads from your own address. Browser settings and ad blockers can still limit measurement.</source>
+			</trans-unit>
+			<trans-unit id="get.2.title" resname="get.2.title">
+				<source>Always up to date</source>
+			</trans-unit>
+			<trans-unit id="get.2.text" resname="get.2.text">
+				<source>The code is added to every page and kept current, including when your own domain goes live.</source>
+			</trans-unit>
+			<trans-unit id="get.3.title" resname="get.3.title">
+				<source>One connection per site</source>
+			</trans-unit>
+			<trans-unit id="get.3.text" resname="get.3.text">
+				<source>Every site in this installation gets its own container and is connected or disconnected on its own.</source>
+			</trans-unit>
+			<trans-unit id="notice.overQuota" resname="notice.overQuota">
+				<source>This container has used its monthly allowance. SignalHost is not forwarding new data. Upgrade or wait for next month in SignalHost.</source>
+			</trans-unit>
+			<trans-unit id="notice.domain" resname="notice.domain">
+				<source>Your own domain %s is being set up in SignalHost. The extension switches to it by itself when it goes live. Nothing to do.</source>
 			</trans-unit>
 		</body>
 	</file>
